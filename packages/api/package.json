@@ -9,6 +9,8 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
+    "inventory-agent:run": "node dist/workers/inventoryAgentWorker.js",
+    "inventory-agent:status": "node dist/workers/inventoryAgentWorker.js --status",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:vulns": "vitest run tests/vulnerabilities",

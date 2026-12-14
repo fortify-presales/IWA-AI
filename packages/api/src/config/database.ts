@@ -9,10 +9,15 @@ import { Authority } from '../models/Authority.js';
 import { RefreshToken } from '../models/RefreshToken.js';
 import { UserAuthority } from '../models/UserAuthority.js';
 import { StockMovement } from '../models/StockMovement.js';
+import { InventoryAgentRun } from '../models/InventoryAgentRun.js';
+import { SimulatedPurchaseOrder } from '../models/SimulatedPurchaseOrder.js';
 
 export const sequelize = new Sequelize({
   dialect: 'sqlite',
   storage: env.databaseUrl,
   logging: env.isDevelopment ? console.log : false,
-  models: [User, Product, Order, Message, Review, Authority, RefreshToken, UserAuthority, StockMovement],
+  models: [
+    User, Product, Order, Message, Review, Authority, RefreshToken, UserAuthority, StockMovement,
+    InventoryAgentRun, SimulatedPurchaseOrder,
+  ],
 });
