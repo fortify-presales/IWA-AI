@@ -28,6 +28,9 @@ and duplicate simulated orders after retry.
   shutdown. Run it in the existing application container to share the API's local SQLite persistence.
   Do not add a second long-running worker service. The standalone CLI is for one-shot controlled
   runs only.
+- **Outbound network**: Live scheduler and CLI runs may call only the operator-configured LLM
+  provider for inference. The worker exposes no outbound network tools, and the simulated supplier
+  stays local. Automated tests inject a fake model and require neither credentials nor network access.
 - **Inventory access**: The worker calls `InventoryService` in-process. It does not call the
   session-authenticated admin inventory HTTP routes, so their CSRF token requirement from 011
   FR-009 does not apply or constrain the intentional CWE-862 demonstration.

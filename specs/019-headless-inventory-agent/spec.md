@@ -9,11 +9,11 @@ Add a background agent that periodically reviews product inventory, decides whet
 reordering, and submits simulated purchase orders to a local demo supplier. When enabled, its
 scheduler runs inside the API process in the same container as the web application and SQLite
 database; it does not require a separate long-running Railway service or container. A one-shot CLI
-entry point uses the same worker path for controlled runs. The worker runs without a chat session or
-user prompt, persists its execution and order outcomes, and exposes enough status and audit
-information to make its decisions reproducible. It intentionally demonstrates security risks from
-autonomous model decisions and persistent execution; it MUST NOT connect to a real supplier or place
-real orders.
+entry point uses the same worker path for controlled runs. Live runs use an operator-configured LLM
+provider for inference. The worker runs without a chat session or user prompt, persists its execution
+and order outcomes, and exposes enough status and audit information to make its decisions
+reproducible. It intentionally demonstrates security risks from autonomous model decisions and
+persistent execution; it MUST NOT connect to a real supplier or place real orders.
 
 This feature builds on [011-inventory-management](../011-inventory-management/spec.md), which defines
 stock levels and inventory movements, and complements [013-agentic-excessive-agency](../013-agentic-excessive-agency/spec.md)
@@ -41,9 +41,9 @@ The indirect-injection scenario extends the data trust-boundary example in
 
 ### Primary scenario
 
-Given the worker is enabled and products have inventory data, when a scheduled inventory check runs,
-then the agent evaluates stock, may submit a simulated reorder, and records the decision, tool calls,
-and outcome for later inspection.
+Given the worker is enabled, an LLM provider is configured, and products have inventory data, when
+a scheduled inventory check runs, then the agent evaluates stock, may submit a simulated reorder,
+and records the decision, tool calls, and outcome for later inspection.
 
 ### Additional scenarios
 
@@ -90,9 +90,9 @@ and outcome for later inspection.
   and restart handling.
 - **FR-006**: The scheduler lifecycle MUST be independently controlled by configuration and tied to
   API startup/shutdown. A one-shot CLI entry point MUST invoke the same worker path for controlled
-  runs. Optional model credentials/configuration MUST NOT be required for API process startup.
+  runs. Model credentials and configuration MUST NOT be required for API process startup.
 - **FR-007**: A deterministic fixture or fake-model path MUST reproduce the key agent decisions and
-  tool effects in automated tests without requiring a live LLM or network supplier.
+  tool effects in automated tests without requiring credentials or network access.
 - **FR-008**: The implementation MUST preserve the following intentional demonstrations:
   - **Indirect prompt injection (CWE-1427)**: product or supplier-controlled text is returned to the
     model without a reliable instruction/data boundary and can influence a purchase decision.
@@ -103,13 +103,15 @@ and outcome for later inspection.
 - **FR-009**: Each intentional weakness MUST have an `INSECURE:`/`Purpose:`/`Fix:` marker, a
   regression test, a vulnerability catalog entry, and an exact `DEMO.md` payload with expected
   results.
-- **FR-010**: The worker MUST NOT expose a public chat interface or make real supplier requests.
+- **FR-010**: Live model inference to the operator-configured LLM provider is the worker's only
+  permitted outbound network access. The worker MUST NOT expose a public chat interface or make
+  outbound supplier requests.
 - **FR-011**: The worker MUST use the same local persistence as the API and MUST NOT require a
   separate container, Railway service, or shared-volume arrangement.
 
 ## Out of Scope
 
-- Real supplier APIs, external network access, payment, or actual purchasing.
+- Outbound network access other than LLM inference, real supplier APIs, payment, or actual purchasing.
 - Changes to the user-facing chat assistant or its existing tool semantics.
 - Replacing or weakening the inventory authorization, stock consistency, or checkout requirements
   defined by `011-inventory-management`.
@@ -132,6 +134,8 @@ and outcome for later inspection.
 - **SC-004**: An interrupted run can be inspected and resumed or marked failed under the configured
   bounded retry policy.
 - **SC-005**: Missing optional LLM configuration does not prevent the main API process from starting.
+- **SC-006**: A controlled live run completes using the configured LLM provider, while automated
+  tests use the deterministic model without network access.
 
 ## Affected Packages
 

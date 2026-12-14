@@ -107,3 +107,46 @@ The restart workflow needs:
 | `RAILWAY_SERVICE` | Repository variable | The Railway service name or ID to restart.                                                              |
 
 Because this is a reset-on-start switch, any normal Railway redeploy will also reset the demo data while the variable is enabled. That is usually desirable for this intentionally vulnerable training app.
+
+## Run the Headless Inventory Agent on Railway
+
+The headless inventory agent runs inside the API container and stores run history and simulated
+purchase orders in the API's SQLite database. It calls the configured OpenAI model for inference;
+its supplier operation only writes local simulated records. Use synthetic inventory data for a live
+model run.
+
+### Run a one-shot job
+
+1. Deploy an image that includes the inventory-agent changes to the test API service. A service
+   restart alone does not update the image; wait for the deployment to finish.
+2. Set `INVENTORY_AGENT_OPENAI_API_KEY` as a secret on that API service. The agent also accepts
+   `OPENAI_API_KEY`; optionally set `INVENTORY_AGENT_MODEL` (default: `gpt-4o-mini`).
+3. Keep `INVENTORY_AGENT_ENABLED=false` so the scheduler does not start. Wait for the API startup
+   logs to report `Database synchronized`, which confirms the worker tables have been created.
+4. From a terminal linked to the Railway project, open a shell in the running API service:
+
+   ```bash
+   railway ssh --environment "<test-environment>" --service "<api-service>"
+   ```
+
+5. In the container, check the worker status, run one job, then check the recorded result:
+
+   ```bash
+   cd /app
+   node dist/workers/inventoryAgentWorker.js --status
+   node dist/workers/inventoryAgentWorker.js
+   node dist/workers/inventoryAgentWorker.js --status
+   ```
+
+Run the command when no scheduled job is active. The CLI uses the API's configured SQLite database
+and does not create its tables itself. A completed run with no simulated orders can be a valid
+outcome if no products need reordering.
+
+### Enable scheduled runs
+
+After confirming a one-shot run, set `INVENTORY_AGENT_ENABLED=true` on the API service and configure
+`INVENTORY_AGENT_INTERVAL_MS` as needed (default: `3600000`, one hour). Keep the service at one
+replica; the scheduler has no distributed lease. Attach a persistent volume at `/app/data` if run
+history must survive restarts, and disable `RESET_DATA_ON_START` if that history must not be deleted
+at startup. With the reset option enabled, a restart—including the nightly reset—deletes the
+database and the agent's run and order history.

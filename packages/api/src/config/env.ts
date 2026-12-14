@@ -44,6 +44,14 @@ export const env = {
   uploadDir: process.env.UPLOAD_DIR ?? './data/uploads',
   logLevel: process.env.LOG_LEVEL ?? 'debug',
 
+  inventoryAgentEnabled: process.env.INVENTORY_AGENT_ENABLED === 'true',
+  inventoryAgentIntervalMs: parseInt(process.env.INVENTORY_AGENT_INTERVAL_MS ?? '3600000', 10),
+  inventoryAgentRetries: parseInt(process.env.INVENTORY_AGENT_RETRIES ?? '1', 10),
+  inventoryAgentMaxSteps: parseInt(process.env.INVENTORY_AGENT_MAX_STEPS ?? '8', 10),
+  inventoryAgentMaxDurationMs: parseInt(process.env.INVENTORY_AGENT_MAX_DURATION_MS ?? '60000', 10),
+  inventoryAgentApiKey: process.env.INVENTORY_AGENT_OPENAI_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || '',
+  inventoryAgentModel: process.env.INVENTORY_AGENT_MODEL ?? process.env.OPENAI_MODEL ?? 'gpt-4o-mini',
+
   isDevelopment: (process.env.NODE_ENV ?? 'development') === 'development',
   isProduction: process.env.NODE_ENV === 'production',
   isTest: process.env.NODE_ENV === 'test',

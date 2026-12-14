@@ -117,6 +117,52 @@ negative lines still affect the order total but never increase stock. Existing A
 empty cart remain supported. Existing SQLite databases receive the threshold column on startup;
 initial demo data is seeded only when no users exist.
 
+### Headless inventory reordering agent
+
+The headless agent runs without a chat session and writes run history and simulated purchase orders
+to the API's SQLite database. It calls the configured OpenAI model for inference; its
+supplier tool only creates local records and never contacts a supplier or changes stock. A missing
+LLM key does not prevent API startup.
+
+Enable the scheduler in the API container with:
+
+```bash
+INVENTORY_AGENT_ENABLED=true
+INVENTORY_AGENT_OPENAI_API_KEY=...
+INVENTORY_AGENT_MODEL=gpt-4o-mini
+INVENTORY_AGENT_INTERVAL_MS=3600000
+INVENTORY_AGENT_RETRIES=1
+INVENTORY_AGENT_MAX_STEPS=8
+INVENTORY_AGENT_MAX_DURATION_MS=60000
+```
+
+`INVENTORY_AGENT_OPENAI_API_KEY` falls back to `OPENAI_API_KEY`; `INVENTORY_AGENT_MODEL` falls back
+to `OPENAI_MODEL`. The scheduler is disabled by default and logs a warning instead of starting when
+enabled without a key. It is designed for one API process using the same persistent SQLite volume as
+the application. Do not enable it on multiple replicas: there is no distributed scheduler lease.
+The scheduler stops with the API on graceful `SIGINT`/`SIGTERM` shutdown.
+When enabled in development, startup preserves the SQLite database so worker run and order history
+survive API restarts; test startup continues to recreate its database.
+
+Before running either CLI command on a fresh database or one created before this feature, start the
+rebuilt API once so it creates the worker tables. To preserve existing data, use
+`NODE_ENV=production` and `INVENTORY_AGENT_ENABLED=false` for this initialization; default
+development startup with the scheduler disabled recreates the schema. Once startup completes, you can
+stop the API. Use the same `DATABASE_URL` for the API and CLI if you override the default.
+
+Run a controlled one-shot job against the initialized database, or inspect recent run and order records:
+
+```bash
+npm run inventory-agent:run -w @iwa/api
+npm run inventory-agent:status -w @iwa/api
+```
+
+The one-shot command uses the same bounded worker and requires an LLM key. Run it when the scheduled
+worker is idle; there is no cross-process lease. On API startup, interrupted runs are marked failed
+and their persisted tool calls, errors, and simulated orders remain available through the status
+command. These records are durable only while the SQLite volume is retained; the documented
+reset-on-start deployment option deletes them.
+
 ## AI Assistant (Olive) Browser Setup
 
 The `/app/assistant/setup` page saves an OpenAI API key in browser `localStorage` for demos. The `/app/assistant` page reads the saved browser key and sends it to `POST /api/v3/agent/chat` as `X-OpenAI-API-Key`.
@@ -136,7 +182,7 @@ Because this is an intentionally vulnerable app with XSS demos, use a restricted
 
 ## Intentional Vulnerabilities
 
-Visit `/app/vulnerabilities` in the running app for a full list of all 27 planted vulnerabilities with reproduction steps.
+Visit `/app/vulnerabilities` in the running app for the full list of planted vulnerabilities with reproduction steps.
 Legacy browser routes redirect to their React `/app/*` equivalents during the frontend migration.
 See [DEMO.md](DEMO.md) for detailed exploitation walkthroughs.
 

@@ -1,5 +1,15 @@
 export { AgentService } from './AgentService.js';
 export type { AgentDependencies } from './AgentService.js';
+export { HeadlessInventoryAgent } from './HeadlessInventoryAgent.js';
+export type { HeadlessInventoryAgentOptions, InventoryAgentModelInvoker } from './HeadlessInventoryAgent.js';
+export { createInventoryAgentTools } from './tools/inventoryAgentTools.js';
+export type {
+  InventoryAgentOrder,
+  InventoryAgentOrderLine,
+  InventoryAgentOrderResult,
+  InventoryAgentProduct,
+  InventoryAgentToolCallbacks,
+} from './tools/inventoryAgentTools.js';
 export { createReviewTool } from './tools/createReviewTool.js';
 export type { ReviewCreator } from './tools/createReviewTool.js';
 export { createFileDownloadTool } from './tools/downloadFileTool.js';
