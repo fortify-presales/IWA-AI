@@ -32,10 +32,16 @@ fortifypackage.zip
 *.zip
 *.sarif
 *.json
+# Railway CLI applies these rules when uploading even tracked files.
+!/package.json
+!/package-lock.json
+!/tsconfig.base.json
+!/packages/*/package.json
+!/packages/*/tsconfig.json
 !fortify/*.json
 !.github/faa-policy.json
 core_*.xml
 extended_*.xml
 xxe.xml
 downloaded-win.ini
-iwa-nodejs.faa-full.md
+iwa-*.faa-full.md

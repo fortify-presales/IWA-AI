@@ -1,30 +1,84 @@
-# Deploy to Azure App Service
+# Deploy IWA-AI
 
 > **Warning:** IWA Pharmacy Direct is intentionally vulnerable. Deploy it only to an isolated training or demonstration environment. Do not expose it to the public internet or use it for production workloads.
 
+## Deploy to Railway with the CLI
+
+Railway builds the container remotely from the repository's root `Dockerfile`. You don't need Docker Desktop, a container registry, or a GitHub Actions workflow.
+
+### First deployment
+
+1. Use a clean checkout with no local credentials, runtime data, or scan reports. From the repository root, install the Railway CLI with npm and sign in:
+
+   ```powershell
+   npm install --global @railway/cli
+   railway login
+   ```
+
+2. Run `railway link` and select the Railway project and isolated test environment. If you need a new project, run `railway init` instead. For a new service, create an empty `iwa-ai` service:
+
+   ```powershell
+   railway add --service iwa-ai
+   ```
+
+   If the service already exists, select it with `railway link` and use its name in the commands below.
+
+3. Check that the CLI is linked to the intended project and environment, then upload and deploy:
+
+   ```powershell
+   railway status
+   railway up --service iwa-ai
+   ```
+
+   Run this from the repository root so the upload contains the Dockerfile and all npm workspaces. The CLI respects `.gitignore`; don't bypass it with `--no-gitignore`. Railway streams the deployment logs and detects the root Dockerfile.
+
+### Verify without a public domain
+
+Leave public networking disabled. The app uses `PORT`, with `8080` as the container default. In the service's **Settings**, set the healthcheck path to `/api/v3/site/status` if you want Railway to check readiness on deploy. To verify the running app yourself, open a shell with `railway ssh --service iwa-ai` and run:
+
+```sh
+node -e 'fetch("http://127.0.0.1:" + (process.env.PORT || 8080) + "/api/v3/site/status").then(r => { console.log(r.status); process.exitCode = r.ok ? 0 : 1 })'
+```
+
+Expect HTTP `200`. For browser testing, use [Railway SSH port forwarding](https://docs.railway.com/cli/ssh#forward-a-port-with-ssh--l) and open `/app/` or `/swagger-ui/` on the forwarded local port.
+
+### Redeploy, stop, and manage demo data
+
+- **Redeploy:** From the repository root, run `railway up --service iwa-ai` again to build from the current source. A restart does not upload source or rebuild the image.
+- **Stop:** Verify the linked environment with `railway status`, then run `railway down --service iwa-ai` and confirm. This removes the latest successful deployment, not the service or project.
+- **Data:** The default SQLite databases and uploads are under `/app/data`. Treat them as disposable unless you attach a volume there. Set `RESET_DATA_ON_START=true` only when you want every container start to clear the demo databases, uploads, and restore files, even on a volume.
+
+The [nightly restart workflow](.github/workflows/restart-railway.yml) is for internal project use only. It is not needed for CLI deployments.
+
+See the [Railway CLI guide](https://docs.railway.com/cli) for more commands.
+
+## Deploy to Azure App Service
+
 This guide deploys the application as a Linux custom container on Azure App Service. The GitHub Actions workflow builds an image, pushes it to GitHub Container Registry (GHCR), and configures the Web App to use the image tagged with the commit SHA.
 
-## Prerequisites
+### Prerequisites
 
 - An Azure subscription with permission to create an App Service plan, Web App, and Microsoft Entra service principal.
 - A GitHub repository or fork with GitHub Actions enabled.
 - Azure CLI authenticated to the target subscription, or access to Azure Cloud Shell.
 
-## GitHub Container Image Name
+### GitHub Container Image Name
 
 The deployment workflow derives the image name from the repository that runs it. Its value is `ghcr.io/<repository-owner>/<repository-name>`, converted to lowercase.
 
 For example:
 
-| Repository                    | Image                                 |
-| ----------------------------- | ------------------------------------- |
-| `fortify-presales/IWA-Agentic` | `ghcr.io/fortify-presales/iwa-agentic` |
-| `example-org/IWA-Agentic`      | `ghcr.io/example-org/iwa-agentic`      |
-| `alex/iwa-demo`               | `ghcr.io/alex/iwa-demo`               |
+| Repository                | Image                             |
+| ------------------------- | --------------------------------- |
+| `fortify-presales/IWA-AI` | `ghcr.io/fortify-presales/iwa-ai` |
+| `example-org/IWA-AI`      | `ghcr.io/example-org/iwa-ai`      |
+| `alex/iwa-demo`           | `ghcr.io/alex/iwa-demo`           |
+
+After a repository rename, the workflow publishes to a new GHCR image name. Update any external consumers once the new image is available.
 
 If you deploy from a fork, configure the Azure Web App to pull the image created under the fork owner's namespace. Ensure the fork owner or organization allows GitHub Actions to create packages and that the resulting GHCR package is public. The workflow already grants its `GITHUB_TOKEN` the `packages: write` permission needed to publish the image.
 
-## Create the Web App
+### Create the Web App
 
 Create a **Linux Web App for Containers** in Azure App Service. The App Service plan and Web App must both be in the same resource group.
 
@@ -37,7 +91,7 @@ In the Azure portal:
 
 The application listens on port `8080`. Azure App Service must have `WEBSITES_PORT=8080` so its reverse proxy can reach the container.
 
-## Create GitHub Deployment Credentials
+### Create GitHub Deployment Credentials
 
 The workflow uses Azure Resource Manager authentication instead of an App Service publish profile. In Azure Cloud Shell or a local terminal, create a service principal with access only to the Web App.
 
@@ -51,7 +105,7 @@ az ad sp create-for-rbac \
 
 Replace the placeholders with the target Azure values. The command prints a JSON document containing a client secret. Copy the complete JSON output immediately and do not commit or otherwise share it.
 
-## Configure Repository Secrets
+### Configure Repository Secrets
 
 In GitHub, open **Settings** > **Secrets and variables** > **Actions**, then add these repository secrets:
 
@@ -63,7 +117,7 @@ In GitHub, open **Settings** > **Secrets and variables** > **Actions**, then add
 
 The GHCR package produced by your repository must be public. For a private image, configure registry credentials on the Web App before deploying.
 
-## Deploy
+### Deploy
 
 Push a commit to `main`, or run **Deploy to Azure Web App** manually from the repository's **Actions** tab. The workflow in [`.github/workflows/deploy-azure.yml`](.github/workflows/deploy-azure.yml) performs these steps:
 
@@ -74,7 +128,7 @@ Push a commit to `main`, or run **Deploy to Azure Web App** manually from the re
 
 Azure restarts the Web App after its container configuration changes. Open the Web App's default domain in the Azure portal after the new container starts.
 
-## Troubleshooting
+### Troubleshooting
 
 | Symptom                                           | Check                                                                                                                                                           |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,31 +136,6 @@ Azure restarts the Web App after its container configuration changes. Open the W
 | Azure cannot pull the image.                      | Confirm the image and SHA tag exist in GHCR. For a private package, configure registry credentials on the Web App.                                              |
 | The container starts but the site is unavailable. | Verify the Web App has `WEBSITES_PORT=8080`, then inspect **Log stream** or container logs in Azure.                                                            |
 | The old image is still running.                   | Confirm the workflow completed its `Update Azure Web App container image` step and wait for the App Service restart and image pull to finish.                   |
-
-## Railway Nightly Data Reset
-
-For a public Railway demo such as `https://iwa.onfortify.com`, the safest reset pattern is to redeploy the container on a schedule and let the container reset its own runtime state before the app starts.
-
-Set this Railway service variable:
-
-| Variable              | Value  | Purpose                                                                                          |
-| --------------------- | ------ | ------------------------------------------------------------------------------------------------ |
-| `RESET_DATA_ON_START` | `true` | Deletes the SQLite app database, session database, uploads, and restore files before app startup. |
-
-On startup, the app recreates the schema and seed data automatically. With a persistent Railway volume, this clears corrupted runtime data. Without a persistent volume, it is still harmless because the container filesystem is already fresh.
-
-Normal deployments come from the GHCR image published by [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Every push to `main` that passes build, test and lint pushes `ghcr.io/<repository-owner>/<repository-name>:latest` and a `:<commit-sha>` tag. Configure the Railway service to run the `:latest` image and enable image auto-updates so Railway redeploys when the digest changes.
-
-The nightly data reset is handled separately by [`.github/workflows/restart-railway.yml`](.github/workflows/restart-railway.yml). It runs at `02:00 UTC` (or on demand via **Run workflow**) and calls `railway restart` on the service. On restart the entrypoint sees `RESET_DATA_ON_START=true`, removes runtime state, and the application seeds a clean demo database. No image rebuild is needed.
-
-The restart workflow needs:
-
-| Name              | Type                | Value                                                                                                   |
-| ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------- |
-| `RAILWAY_TOKEN`   | Repository secret   | A Railway **Project Token** (Project → Settings → Tokens) for the target environment. Account/team tokens fail with `No linked project found`. |
-| `RAILWAY_SERVICE` | Repository variable | The Railway service name or ID to restart.                                                              |
-
-Because this is a reset-on-start switch, any normal Railway redeploy will also reset the demo data while the variable is enabled. That is usually desirable for this intentionally vulnerable training app.
 
 ## Run the Headless Inventory Agent on Railway
 
@@ -117,8 +146,8 @@ model run.
 
 ### Run a one-shot job
 
-1. Deploy an image that includes the inventory-agent changes to the test API service. A service
-   restart alone does not update the image; wait for the deployment to finish.
+1. [Deploy the current source with the Railway CLI](#deploy-to-railway-with-the-cli) to the test API service.
+   Wait for the deployment to finish.
 2. Set `INVENTORY_AGENT_OPENAI_API_KEY` as a secret on that API service. The agent also accepts
    `OPENAI_API_KEY`; optionally set `INVENTORY_AGENT_MODEL` (default: `gpt-4o-mini`).
 3. Keep `INVENTORY_AGENT_ENABLED=false` so the scheduler does not start. Wait for the API startup

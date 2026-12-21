@@ -1,17 +1,19 @@
-[![Build and Test](https://github.com/fortify-presales/IWA-Agentic/actions/workflows/ci.yml/badge.svg)](https://github.com/fortify-presales/IWA-Agentic/actions/workflows/ci.yml)
-[![Fortify on Demand Scan](https://github.com/fortify-presales/IWA-Agentic/actions/workflows/fod.yml/badge.svg)](https://github.com/fortify-presales/IWA-Agentic/actions/workflows/fod.yml)
-[![Fortify ScanCentral Scan](https://github.com/fortify-presales/IWA-Agentic/actions/workflows/scancentral.yml/badge.svg)](https://github.com/fortify-presales/IWA-Agentic/actions/workflows/scancentral.yml)
+[![Build and Test](https://github.com/fortify-presales/IWA-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/fortify-presales/IWA-AI/actions/workflows/ci.yml)
+[![Fortify on Demand Scan](https://github.com/fortify-presales/IWA-AI/actions/workflows/fod.yml/badge.svg)](https://github.com/fortify-presales/IWA-AI/actions/workflows/fod.yml)
+[![Fortify ScanCentral Scan](https://github.com/fortify-presales/IWA-AI/actions/workflows/scancentral.yml/badge.svg)](https://github.com/fortify-presales/IWA-AI/actions/workflows/scancentral.yml)
 
-# IWA Agentic
+# IWA-AI
+
+Fortify's reference app for securing agentic coding workflows.
 
 > ⚠️ **WARNING: This application is INTENTIONALLY VULNERABLE. DO NOT deploy to the internet or any production environment.**
 > It is designed solely for security training, demonstrations, and testing of SAST/DAST/SCA tools.
 
 ## Overview
 
-IWA Agentic is a deliberately insecure e-commerce web application — a Node.js/TypeScript port of the
+IWA-AI is a deliberately insecure e-commerce web application — a Node.js/TypeScript port of the
 [IWA-Java](https://github.com/fortify/IWA-Java) Spring Boot demo app by OpenText/Fortify, with additional
-Agentic capabilities. It is used to demonstrate and teach application security tools including:
+agentic capabilities. It is used to demonstrate and teach application security tools including:
 
 - **Fortify SAST** — finds code-level vulnerabilities
 - **Fortify DAST** — finds runtime vulnerabilities
@@ -63,7 +65,7 @@ docker-compose up
 
 ### Azure Web App Deployment
 
-See [DEPLOY.md](DEPLOY.md) for the Azure App Service container deployment guide.
+See [DEPLOY.md](DEPLOY.md) for deployment via the Railway CLI or to Azure App Service.
 
 ## Seeded Credentials
 

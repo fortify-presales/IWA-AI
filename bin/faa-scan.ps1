@@ -11,14 +11,14 @@ fcli ssc session login
 fortifyaa -selftest
 
 # For SSC
-fortifyaa -scan . --scope packages --ssc-appversion "fortify-presales/IWA-NodeJS:main" --output iwa-nodejs.faa.sarif --output-format zip
-fortifyaa convert iwa-nodejs.faa.zip --output-format md-full
-fcli ssc artifact upload --appversion "fortify-presales/IWA-NodeJS:main-faa" --file iwa-nodejs.faa.zip
+fortifyaa -scan . --scope packages --ssc-appversion "fortify-presales/IWA-AI:main" --output iwa-ai.faa.sarif --output-format zip --additional-context docs/faa-additional-context.md
+fortifyaa -convert iwa-ai.faa.zip --output-format md-full
+fcli ssc artifact upload --appversion "fortify-presales/IWA-AI:main" --file iwa-ai.faa.zip
 
 # For FOD
-fortifyaa -scan . --scope packages --fod-release "fortify-presales/IWA-NodeJS:main" --output iwa-nodejs.faa.sarif --message-format fod -clean
-fortifyaa convert iwa-nodejs.faa.zip --output-format md-full
-fcli fod sast-scan import-sarif --release "fortify-presales/IWA-NodeJS:main-faa" -f iwa-nodejs.faa.sarif
+fortifyaa -scan . --scope packages --fod-release "fortify-presales/IWA-AI:main" --output iwa-ai.faa.sarif --message-format fod -clean --additional-context docs/faa-additional-context.md
+fortifyaa -convert iwa-ai.faa.sarif --output-format md-full
+fcli fod sast-scan import-sarif --release "fortify-presales/IWA-AI:main" -f iwa-ai.faa.sarif
 
 fcli fod session logout
 fcli ssc session logout

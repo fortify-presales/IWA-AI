@@ -107,7 +107,8 @@ a new rule type.
 
 The target is **`<github.repository>:<github.head_ref>`**, the same name `fortify/github-action`
 uses for the SAST job. For example, a branch `demo/faa` in this repository
-uses `fortify-presales/IWA-Agentic:demo/faa`.
+uses `fortify-presales/IWA-AI:demo/faa`. After a repository rename, verify that
+the FoD release or SSC application version exists under the new name before running FAA.
 
 The FoD action uses FAA's `--fod-release` integration, and the SSC action uses
 `--ssc-appversion`, to obtain existing findings directly from their respective platforms.
