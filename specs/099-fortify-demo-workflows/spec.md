@@ -19,9 +19,9 @@ payloads are kept separately in `docs/vulnerabilities.md`.
 
 - [ ] No — this is a normal feature/fix.
 - [x] Yes — see Constitution Principle II (Documented Vulnerability Lifecycle). If yes, fill in:
-  - **CWE**: CWE-89 and CWE-918
+  - **CWE**: CWE-89, CWE-918 (change review), and CWE-78 (remediation)
   - **Purpose**: Demonstrate `/fortify-change-review` on local diffs, `/fortify-remediate` using Aviator fix guidance from committed Fortify findings, and CI Aviator remediation PR creation on the dedicated demo branch.
-  - **Fix**: Use parameterized database access and restrict outbound server-side requests to approved destinations.
+  - **Fix**: Use parameterized database access and restrict outbound server-side requests to approved destinations, and run OS commands with `execFile` argument arrays and allowlisted input instead of shell strings.
   - Confirms: change-review vulnerabilities live in patch fixtures; remediation targets use the documented `packages/api/src/remediationDemo/` exception when the remediation patch is applied on a demo branch, and `docs/demos/02-aviator-pull-request.md` documents the branch workflow.
 
 ## User Scenarios
@@ -53,10 +53,11 @@ Given a clean working tree, when a demo operator applies a change-review patch, 
   document prerequisites, reset, exact operator commands, expected evidence, and cleanup. The
   remediation guide MUST cover both the CI pull-request path and IDE remediation of an existing
   finding, including Fortify issue-selection guidance.
-- **FR-008**: Only a separate `Aviator-Remediation-PR` job, gated to pushes or manual runs of
-  `demo/fortify-remediate-<fod|ssc>`, MAY have `contents: write`. It pushes an Aviator remediation
-  branch and opens a pull request into the scanned demo branch. Scan jobs MUST remain read-only for
-  repository contents, and remediation MUST stay disabled on other branches.
+- **FR-008**: Aviator remediation MUST stay disabled outside the corresponding demo branch. The FoD
+  workflow MAY run remediation in its scan job, gated to `demo/fortify-remediate-fod`, with
+  `contents: write` and `pull-requests: write` permissions on that job; the broader permission scope
+  MUST be documented. The SSC workflow MAY use a separate remediation job gated to
+  `demo/fortify-remediate-ssc`.
 - **FR-007**: The secure coding walkthrough MUST use shared [agent instructions](../../AGENTS.md), require live tool evidence, and support clients that expose local STDIO MCP and the Fortify Change Review skill.
 
 ## Synthetic inventory barcode-label exercise

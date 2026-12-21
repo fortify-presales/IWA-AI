@@ -163,6 +163,25 @@ test('first run removes stale temporary outputs and continues without a syntheti
   for (const file of stale) await assert.rejects(readFile(file), { code: 'ENOENT' });
 });
 
+test('manual FAA clears stale reports and validates SARIF without creating a PR baseline', async (t) => {
+  const f = await fixture(t);
+  const context = { eventName: 'workflow_dispatch' };
+  const core = logger();
+  const previous = join(f.previousDir, 'previous-faa.sarif');
+  const output = join(f.outputDir, 'faa.sarif');
+  const metadata = join(f.outputDir, 'faa-baseline.json');
+  for (const file of [previous, output, metadata]) await writeFile(file, 'stale');
+  await findPrevious({ ...f, context, core });
+  assert.equal(core.outputs.run_id, '');
+  for (const file of [previous, output, metadata]) await assert.rejects(readFile(file), { code: 'ENOENT' });
+  await writeFile(output, '{}');
+  await assert.rejects(saveCurrent({ ...f, context, core }), /SARIF/);
+  await writeFile(output, JSON.stringify(sarif()));
+  await saveCurrent({ ...f, context, core });
+  assert.equal(core.outputs.artifact_name, undefined);
+  await assert.rejects(readFile(metadata), { code: 'ENOENT' });
+});
+
 test('GitHub API failures warn without hiding unexpected discovery errors', async (t) => {
   const f = await fixture(t);
   const github = api([]);

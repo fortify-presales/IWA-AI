@@ -40,26 +40,22 @@ new file mode 100644
 +    type: QueryTypes.SELECT,
 +  }) as Promise<DemoUserRow[]>;
 +}
-diff --git a/packages/api/src/remediationDemo/SsrfTarget.ts b/packages/api/src/remediationDemo/SsrfTarget.ts
+diff --git a/packages/api/src/remediationDemo/CommandInjectionTarget.ts b/packages/api/src/remediationDemo/CommandInjectionTarget.ts
 new file mode 100644
 --- /dev/null
-+++ b/packages/api/src/remediationDemo/SsrfTarget.ts
-@@ -0,0 +1,17 @@
++++ b/packages/api/src/remediationDemo/CommandInjectionTarget.ts
+@@ -0,0 +1,13 @@
 +import type { Request } from 'express';
-+import http from 'http';
-+import https from 'https';
++import { exec } from 'child_process';
 +
-+export async function fetchTemplateForRemediationDemo(req: Request): Promise<string> {
-+  const templateUrl = String(req.query.templateUrl ?? req.body?.templateUrl ?? '');
-+  if (!templateUrl) return '';
++export async function pingHostForRemediationDemo(req: Request): Promise<string> {
++  const host = String(req.query.host ?? req.body?.host ?? '');
++  if (!host) return '';
 +
 +  return new Promise<string>((resolve) => {
-+    const client = templateUrl.startsWith('https') ? https : http;
-+    client.get(templateUrl, response => {
-+      let body = '';
-+      response.on('data', chunk => { body += chunk; });
-+      response.on('end', () => resolve(body));
-+    }).on('error', err => resolve(err.message));
++    exec(`ping -c 1 ${host}`, { timeout: 5000 }, (err, stdout, stderr) => {
++      resolve(err ? `${stderr}${err.message}` : stdout);
++    });
 +  });
 +}
 diff --git a/packages/api/src/remediationDemo/router.ts b/packages/api/src/remediationDemo/router.ts
@@ -69,7 +65,7 @@ new file mode 100644
 @@ -0,0 +1,21 @@
 +import { Router, Request, Response, NextFunction } from 'express';
 +import { lookupUserForRemediationDemo } from './SqlInjectionTarget.js';
-+import { fetchTemplateForRemediationDemo } from './SsrfTarget.js';
++import { pingHostForRemediationDemo } from './CommandInjectionTarget.js';
 +
 +const router = Router();
 +
@@ -80,10 +76,10 @@ new file mode 100644
 +  } catch (err) { next(err); }
 +});
 +
-+router.post('/ssrf', async (req: Request, res: Response, next: NextFunction) => {
++router.get('/command-injection', async (req: Request, res: Response, next: NextFunction) => {
 +  try {
-+    const content = await fetchTemplateForRemediationDemo(req);
-+    res.type('text/plain').send(content);
++    const output = await pingHostForRemediationDemo(req);
++    res.type('text/plain').send(output);
 +  } catch (err) { next(err); }
 +});
 +

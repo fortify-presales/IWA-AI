@@ -60,7 +60,7 @@ demo-patches/
 │   ├── cwe-89-username-lookup.patch
 │   └── cwe-918-newsletter-template.patch
 └── fortify-remediate/
-	└── route-visible-sqli-ssrf.patch
+	└── route-visible-sqli-cmdi.patch
 ```
 
 ## Complexity Tracking

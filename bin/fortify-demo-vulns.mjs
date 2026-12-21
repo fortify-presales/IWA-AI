@@ -19,9 +19,9 @@ const changeReviewDemos = new Map([
 ]);
 
 const remediationDemos = new Map([
-  ['route-visible-sqli-ssrf', {
-    title: 'Route-visible SQL injection and SSRF targets for Fortify Remediation Aviator',
-    patch: 'demo-patches/fortify-remediate/route-visible-sqli-ssrf.patch',
+  ['route-visible-sqli-cmdi', {
+    title: 'Route-visible SQL injection and command injection targets for Fortify Remediation Aviator',
+    patch: 'demo-patches/fortify-remediate/route-visible-sqli-cmdi.patch',
   }],
 ]);
 
@@ -114,7 +114,7 @@ function list() {
   }
   console.log('\nRemediation demo route anchors after applying and committing the patch:');
   console.log('  GET  /api/v3/remediation-demo/sql-injection?username=admin');
-  console.log('  POST /api/v3/remediation-demo/ssrf { "templateUrl": "http://169.254.169.254/latest/meta-data/" }');
+  console.log('  GET  /api/v3/remediation-demo/command-injection?host=127.0.0.1');
 }
 
 function apply(demoSet, demoId, force) {

@@ -15,10 +15,10 @@ This scenario also creates the scanned findings used by
 - **SSC:** ScanCentral and Aviator are configured. `AVIATOR_URL` and `AVIATOR_TOKEN` must be set, because
   SSC remediations come from the Aviator audit. See [scancentral.yml](../../.github/workflows/scancentral.yml).
 - **GitHub:** permission to push branches, plus the repository setting **Settings → Actions →
-  General → Allow GitHub Actions to create and approve pull requests**. The scan job stays read-only.
-  A separate `Aviator-Remediation-PR` job, which runs only on the demo branches, uses `GITHUB_TOKEN`
-  with `contents: write` and `pull-requests: write` to push the remediation branch and open the
-  pull request. It doesn't install dependencies or build the code.
+  General → Allow GitHub Actions to create and approve pull requests**. The FoD scan job uses
+  `GITHUB_TOKEN` with `contents: write` and `pull-requests: write`; Aviator remediations are enabled
+  only for `demo/fortify-remediate-fod`. This keeps the pipeline in one job, but the job token has
+  write permissions on every eligible run, including runs where remediation is disabled.
 
 | Platform | Feature branch (triggers remediation) | Release / application version                          |
 | -------- | ------------------------------------- | ------------------------------------------------------ |
@@ -26,8 +26,7 @@ This scenario also creates the scanned findings used by
 | SSC      | `demo/fortify-remediate-ssc`        | `fortify-presales/IWA-AI:demo/fortify-remediate-ssc` |
 
 Aviator remediation pull requests are created only by pushes or manual runs of these branches. Other
-branches receive Aviator audits, but their scan jobs have read-only repository access and never
-create remediation pull requests.
+branches receive Aviator audits, but do not run the remediation action.
 
 ## Demo targets
 
@@ -38,7 +37,7 @@ comments, because Fortify Aviator refuses findings marked as intentional. They a
 
 ```text
 GET  /api/v3/remediation-demo/sql-injection?username=admin
-POST /api/v3/remediation-demo/ssrf { "templateUrl": "http://169.254.169.254/latest/meta-data/" }
+GET  /api/v3/remediation-demo/command-injection?host=127.0.0.1
 ```
 
 ## Reset
@@ -50,7 +49,7 @@ Start from an up-to-date `main`, and delete any previous demo branch and remedia
 git switch main
 git pull
 git switch -c demo/fortify-remediate-fod
-npm run demo:remediate:apply -- --demo route-visible-sqli-ssrf
+npm run demo:remediate:apply -- --demo route-visible-sqli-cmdi
 npm run build -w packages/api
 npm run test:vulns -w packages/api
 git add packages/api/src/app.ts packages/api/src/remediationDemo
@@ -60,16 +59,16 @@ git commit -m "Add Fortify remediation demo targets"
 ## Presenter steps
 
 1. Show the feature-branch diff. It adds a username lookup built with string concatenation and a
-   server-side fetch of a caller-supplied URL.
+   host parameter interpolated into a shell command.
 2. Push the branch with `git push -u origin demo/fortify-remediate-fod`. The FoD workflow starts
    automatically, and a manual run on the branch also works.
-3. In the workflow run, show the scan and the Aviator audit in `Fortify-AST-Scan`, then the
-   `Aviator-Remediation-PR` job. That job runs after the scan even if the policy check fails, which
-   is expected on this branch. It applies the available remediations, pushes only the files
-   Aviator changed to a new branch, and opens a pull request into `demo/fortify-remediate-fod`.
-   For FoD it uses fcli's built-in `github-remediations-pr` action. For SSC it applies the latest
+3. In the FoD workflow run, show the scan, Aviator audit, and `AVIATOR_REMEDIATIONS` step in
+   `Fortify-AST-Scan`. Remediation runs before policy checking, so a failed policy gate does not
+   prevent it. The step applies available remediations, pushes only the files Aviator changed to a
+   new branch, and opens a pull request into `demo/fortify-remediate-fod` using fcli's built-in
+   `github-remediations-pr` action. For SSC, show its remediation job applying the latest
    Aviator-processed artifact uploaded during this run with `fcli aviator ssc apply-remediations`,
-   then opens the pull request with `gh`. If Aviator has no remediations, no branch or pull request
+   then opening the pull request with `gh`. If Aviator has no remediations, no branch or pull request
    is created.
 4. Open the pull request. Walk through each fix next to the matching finding in FoD or SSC, filtered to
    `packages/api/src/remediationDemo`.
@@ -94,7 +93,9 @@ local branch before merging the Aviator pull request.
 
 - Aviator proposes fixes for issues Fortify actually found, with traceability back to each finding.
 - Fixes arrive as a normal, reviewable pull request; they are never merged automatically.
-- Only the demo-branch remediation job can write to the repository; scans stay read-only.
+- FoD remediations run in the scan job only on the FoD demo branch; that job has repository write
+  permissions on every eligible run, even when remediations are disabled. The SSC workflow keeps its
+  separate remediation job.
 
 ## Cleanup
 

@@ -77,7 +77,7 @@ function isAncestor(from, to, cwd, core) {
 }
 
 export async function findPrevious({ github, context, core, env = process.env }) {
-  const current = scope(context, env);
+  const current = context.eventName === 'workflow_dispatch' ? null : scope(context, env);
   const { previousDir, outputDir } = paths(env);
   await mkdir(previousDir, { recursive: true });
   await mkdir(outputDir, { recursive: true });
@@ -86,11 +86,15 @@ export async function findPrevious({ github, context, core, env = process.env })
     join(previousDir, 'previous-faa.sarif'), join(outputDir, 'faa.sarif'),
     join(outputDir, 'faa.sarif.md'), join(outputDir, 'faa-baseline.json'),
   ]) await rm(file, { force: true });
+  core.setOutput('run_id', '');
+  if (!current) {
+    core.info('Manual FAA run: previous SARIF is not reused.');
+    return;
+  }
   core.info(`FAA differential FROM: ${current.from}`);
   core.info(`FAA differential TO: ${current.to}`);
   core.info(`FAA FPR path: not used; existing ${current.platform.toUpperCase()} findings are supplied natively`);
   core.info(`FAA current SARIF: ${join(outputDir, 'faa.sarif')}`);
-  core.setOutput('run_id', '');
 
   try {
     const { data: run } = await github.rest.actions.getWorkflowRun({
@@ -162,9 +166,13 @@ export async function restorePrevious({ context, core, env = process.env }) {
 }
 
 export async function saveCurrent({ context, core, env = process.env }) {
-  const current = scope(context, env);
+  const current = context.eventName === 'workflow_dispatch' ? null : scope(context, env);
   const { outputDir } = paths(env);
   await validateSarif(join(outputDir, 'faa.sarif'));
+  if (!current) {
+    core.info('Validated manual FAA SARIF; it will not be used as an automatic PR baseline.');
+    return;
+  }
   await writeFile(join(outputDir, 'faa-baseline.json'), `${JSON.stringify(current, null, 2)}\n`);
   const name = artifactName(current);
   core.setOutput('artifact_name', name);

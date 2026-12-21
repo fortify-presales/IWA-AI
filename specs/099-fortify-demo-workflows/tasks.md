@@ -14,7 +14,7 @@
 
 ## Phase 2: Remediation Demo Branch Patch
 
-- [x] T003 Add route-visible SQL injection and SSRF remediation branch patch in `demo-patches/fortify-remediate/route-visible-sqli-ssrf.patch`
+- [x] T003 Add route-visible SQL injection and command injection remediation branch patch in `demo-patches/fortify-remediate/route-visible-sqli-cmdi.patch`
 - [x] T004 Add remediation patch commands in `bin/fortify-demo-vulns.mjs` and `package.json`
 
 ## Phase 3: Change Review Patch Tooling
@@ -57,8 +57,9 @@
 ## Phase 9: Aviator Remediation Scenarios
 
 - [x] T024 Split Aviator remediation into distinct scenarios: `docs/demos/02-aviator-pull-request.md` (CI pull request into the feature branch) and `docs/demos/03-aviator-ide-remediation.md` (IDE `apply-remediations` preview and selective apply); renumber FAA to `docs/demos/04-agentic-analysis-faa.md`.
-- [x] T025 Move remediation pushes into a demo-branch-only `Aviator-Remediation-PR` job with `contents: write`; keep the FoD and ScanCentral scan jobs read-only.
+- [x] T025 Enable FoD Aviator remediation in the scan job only on `demo/fortify-remediate-fod`, with the required repository write permissions; document that the job token has write access on all eligible runs.
 - [ ] T026 Rehearse Scenario 2 on FoD and SSC; confirm the remediation branch, pull request, and rescan after merge.
+- [x] T027 Replace the SSRF remediation target with a command injection target (CWE-78) and rename the patch to `route-visible-sqli-cmdi.patch`; FoD SAST scan 2670829 indexed `SsrfTarget.ts` but produced no SSRF finding, so it never reached Aviator.
 
 ## Dependencies
 

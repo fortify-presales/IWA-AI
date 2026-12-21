@@ -11,15 +11,16 @@ before enabling the scan.
 
 ## Execution flow
 
-FAA runs as two extra jobs in the existing platform workflow:
-[fod.yml](../.github/workflows/fod.yml) for FoD (default) or
-[scancentral.yml](../.github/workflows/scancentral.yml) for SSC.
+FAA runs in the reusable [faa.yml](../.github/workflows/faa.yml) workflow.
+[fod.yml](../.github/workflows/fod.yml) calls it with `license_platform: fod` (default), or
+[scancentral.yml](../.github/workflows/scancentral.yml) calls it with `license_platform: ssc`.
+The called jobs appear under `FAA` in the same pull request run.
 
-1. **`FAA-Risk-Summary` (Ubuntu, parallel with SAST in normal mode):** run the tests and the dependency-free
+1. **`FAA-Risk-Summary` (Ubuntu, after SAST in normal mode):** run the tests and the dependency-free
    [risk adapter](../.github/scripts/faa-risk-adapter.mjs). Publish the score,
    `do_faa` boolean and exact `merge-base(base,head)..head` range.
-2. **`FAA-Scan` (existing FAA runner):** normally waits for both `Fortify-AST-Scan` and
-   `FAA-Risk-Summary`. Only for selected, same-repository, non-draft PRs, run the
+2. **`FAA-Scan` (existing FAA runner):** waits for `FAA-Risk-Summary` to succeed.
+   Only for selected, same-repository, non-draft PRs, run the
    [FoD](../.github/custom-actions/fod/faa-scan.yaml) or
    [SSC](../.github/custom-actions/ssc/faa-scan.yaml) differential action against
    the branch target, using existing platform findings as complementary context.
@@ -32,10 +33,27 @@ after SAST succeeds. For a demo, set the repository variable `FAA_DEMO_ONLY` to 
 on non-draft PRs this skips SAST and permits the risk-selected differential FAA job to use the
 existing branch target. That target must already exist; run normal SAST once for the
 branch before enabling demo-only mode. Unset the variable or set it to `false` to restore
-normal behavior. Push and manual runs still run SAST regardless of this variable.
-FAA only runs when the platform workflow's `pull_request` path filters match. Default
+normal behavior. Push and manual runs of the platform workflows still run SAST regardless of
+this variable. Automatic FAA runs only when the platform workflow's `pull_request` path filters match. Default
 `pull_request` activity types apply, so declaration or label edits take effect on the
-next push. There is no push, manual or full FAA scan.
+next push. There is no push-triggered or full FAA scan.
+
+### Run FAA manually
+
+Once [faa.yml](../.github/workflows/faa.yml) is on the default branch, go to **Actions →
+Fortify Agentic Analysis → Run workflow**. Keep the default branch selected and enter an
+open, non-draft, same-repository PR number and a license platform (`fod` or `ssc`; default
+`fod`). Or use:
+
+```shell
+gh workflow run faa.yml -f pr_number=123 -f license_platform=fod
+```
+
+Manual runs use the selected backend, regardless of `FAA_LICENSE_PLATFORM`. They apply the
+same risk threshold and analyze the PR's exact commits. They do not start SAST or create
+the branch's Fortify release or application version, so that target must already exist.
+Manual reports are retained as run artifacts, but do not use or replace automatic PR SARIF
+baselines.
 
 ## Risk scoring
 
@@ -95,7 +113,8 @@ a new rule type.
 - FAA must already be installed/configured. The workflow sets up fcli 3.30.0 using the
   official Fortify setup action; the custom actions register preinstalled FAA only.
 - `FAA_LICENSE_PLATFORM` is `fod` (default) or `ssc`; it selects which platform workflow
-  runs the FAA jobs, so a PR never gets two FAA scans.
+  calls `faa.yml`, so a PR never gets two FAA scans. The caller passes its platform as
+  `license_platform`, which sets `FAA_PLATFORM` for the shared jobs.
 - `FAA_DEMO_ONLY` is unset/`false` by default. Set it to `true` to skip SAST on non-draft PRs and
   run only risk-selected differential FAA scans against an existing branch target.
 - FoD: variable `FOD_URL`, secrets `FOD_CLIENT_ID` and `FOD_CLIENT_SECRET`.
