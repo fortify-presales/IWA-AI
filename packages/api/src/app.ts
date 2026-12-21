@@ -25,6 +25,7 @@ import { mfaRouter } from './api/v3/mfa.js';
 import { adminApiRouter } from './api/v3/admin.js';
 import { agentRouter } from './api/v3/agent.js';
 import { cryptoRouter } from './api/v3/crypto.js';
+import { remediationDemoRouter } from './remediationDemo/router.js';
 import { defaultRouter } from './web/default.js';
 import { productsWebRouter } from './web/products.js';
 import { cartRouter } from './web/cart.js';
@@ -81,6 +82,7 @@ export function createApp() {
   app.use('/api/v3/admin', adminApiRouter);
   app.use('/api/v3/agent', agentRouter);
   app.use('/api/v3/crypto', cryptoRouter);
+  app.use('/api/v3/remediation-demo', remediationDemoRouter);
 
   app.use('/', defaultRouter);
   app.use('/products', productsWebRouter);
