@@ -60,7 +60,7 @@
 - [x] T015 Add matching entries to the vulnerabilities table in
   `packages/web/src/publicPages.tsx`.
 - [x] T016 Document exact deterministic payloads, setup, trigger, and expected simulated results in
-  `DEMO.md`.
+  `docs/vulnerabilities.md`.
 
 ## Phase 5: Polish & Validation
 

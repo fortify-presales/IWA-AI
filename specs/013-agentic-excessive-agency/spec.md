@@ -13,7 +13,7 @@ Add a deliberately vulnerable `change_shipping_address` agent tool to demonstrat
   - **CWE**: CWE-862
   - **Purpose**: Demonstrates an LLM agent performing a sensitive state-changing action without approval or caller-context authorization.
   - **Fix**: Require explicit user confirmation, pass authenticated identity into the operation, and enforce ownership and role checks server-side.
-  - **Confirms**: `publicPages.tsx`, a regression test, and `DEMO.md` are updated.
+  - **Confirms**: `publicPages.tsx`, a regression test, and `docs/vulnerabilities.md` are updated.
 
 ## User Scenarios
 
@@ -44,7 +44,7 @@ Given an authenticated assistant user, when they ask the model to change an orde
 ## Success Criteria
 
 - **SC-001**: A regression test proves the tool callback is invoked directly with attacker-controlled order and address values.
-- **SC-002**: The web catalog and `DEMO.md` identify the scenario as FAA coverage.
+- **SC-002**: The web catalog and `docs/vulnerabilities.md` identify the scenario as FAA coverage.
 
 ## Affected Packages
 

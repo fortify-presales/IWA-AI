@@ -22,7 +22,7 @@
 - [x] T006 Add `INSECURE:`/`Purpose:`/`Fix:` marker comment above the vulnerable review rendering code
 - [x] T007 Add table entry in `packages/web/src/publicPages.tsx`
 - [x] T008 Add stored-XSS regression test in `packages/api/tests/vulnerabilities/xss.test.ts`
-- [x] T009 Document exact stored-XSS payload and expected result in `DEMO.md`
+- [x] T009 Document exact stored-XSS payload and expected result in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

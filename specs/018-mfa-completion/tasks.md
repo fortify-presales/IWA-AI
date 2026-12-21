@@ -32,7 +32,7 @@
 
 - [x] T015 Group MFA findings into six scenarios in `packages/web/src/publicPages.tsx`.
 - [x] T016 Add `packages/api/tests/vulnerabilities/mfa.test.ts`.
-- [x] T017 Add DEMO.md sections 24–32 and update the token-retrieval section.
+- [x] T017 Add docs/vulnerabilities.md sections 24–32 and update the token-retrieval section.
 - [x] T018 Update the Playwright `login()` helper to complete the TOTP challenge.
 - [x] T019 Add the `/api/v3/mfa/*` requests to the Postman collections.
 - [x] T020 Build the workspace and run the vulnerability suite.

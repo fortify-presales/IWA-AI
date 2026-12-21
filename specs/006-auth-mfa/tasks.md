@@ -27,7 +27,7 @@
 - [x] T011 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable authentication code
 - [x] T012 Add authentication vulnerability table entries in `packages/web/src/publicPages.tsx`
 - [x] T013 Add or confirm vulnerability regression coverage under `packages/api/tests/vulnerabilities/`
-- [x] T014 Document exact weak-token, sensitive-logging, missing-rate-limit, and hardcoded-secret demonstrations in `DEMO.md`
+- [x] T014 Document exact weak-token, sensitive-logging, missing-rate-limit, and hardcoded-secret demonstrations in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

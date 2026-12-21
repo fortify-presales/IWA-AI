@@ -6,5 +6,5 @@
 - [x] Register the tool in the agent service and system prompt.
 - [x] Add vulnerability regression tests.
 - [x] Update `packages/web/src/publicPages.tsx`.
-- [x] Update `DEMO.md` with exact payload and expected result.
+- [x] Update `docs/vulnerabilities.md` with exact payload and expected result.
 - [x] Build agent and API packages.

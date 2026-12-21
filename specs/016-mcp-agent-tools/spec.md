@@ -86,7 +86,7 @@ new MCP trust-boundary risks from existing vulnerabilities exposed through anoth
 - Implementing an MCP server, client, route, transport, tool, or user interface.
 - Adding or changing npm dependencies, environment variables, Docker configuration, or build scripts.
 - Modifying `AgentService`, existing agent tools, API routes, repositories, or authentication behavior.
-- Adding vulnerability markers, regression tests, catalog entries, or `DEMO.md` scenarios.
+- Adding vulnerability markers, regression tests, catalog entries, or `docs/vulnerabilities.md` scenarios.
 - Running SAST, FAA, DAST, or SCA scans as part of this documentation feature.
 - Adding generic SQL injection, command injection, path traversal, or similar sinks solely to force a
   traditional SAST result.

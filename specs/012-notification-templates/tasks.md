@@ -25,7 +25,7 @@
 - [ ] T009 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable template rendering/header/preview code
 - [ ] T010 Add notification-template vulnerability table entries in `packages/web/src/publicPages.tsx`
 - [ ] T011 Add SSTI, header-injection, and information-exposure tests in `packages/api/tests/vulnerabilities/notificationTemplates.test.ts`
-- [ ] T012 Document exact notification-template payloads and expected results in `DEMO.md`
+- [ ] T012 Document exact notification-template payloads and expected results in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

@@ -48,7 +48,7 @@ and duplicate simulated orders after retry.
       table entry, or pinned vulnerable dependency is fixed, removed, or weakened by this plan.
 - [x] **II. Documented Vulnerability Lifecycle** — this feature intentionally introduces
       demonstrations; marker comments, `publicPages.tsx` entries, regression tests, and exact
-      `DEMO.md` payloads are scheduled as tasks.
+      `docs/vulnerabilities.md` payloads are scheduled as tasks.
 - [x] **III. Monorepo Workspace Boundaries** — changes stay within existing workspaces and preserve
       package build order; no path options are added to `tsconfig.base.json`.
 - [x] **IV. Fault-Tolerant Runtime Configuration** — model configuration is optional and loaded
@@ -97,7 +97,7 @@ during implementation. Do not add a user-facing assistant route or a real suppli
    structured status reporting, graceful shutdown, and deterministic test injection. Add a one-shot
    CLI entry point using the same worker path; do not add a second long-running container/service.
 5. Add focused worker, restart/retry, and simulated-supplier tests; then add intentional-vulnerability
-   markers, regression tests, catalog entries, and exact `DEMO.md` demonstrations.
+   markers, regression tests, catalog entries, and exact `docs/vulnerabilities.md` demonstrations.
 6. Build affected workspaces and run focused API tests.
 
 ## Complexity Tracking

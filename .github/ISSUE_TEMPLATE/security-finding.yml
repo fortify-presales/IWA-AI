@@ -6,16 +6,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        This app is **intentionally vulnerable** (see `README.md` and `DEMO.md`). Most security
+        This app is **intentionally vulnerable** (see `README.md` and `docs/vulnerabilities.md`). Most security
         findings here are expected and documented — please classify yours below so it's routed
         correctly.
   - type: dropdown
     id: intentional
     attributes:
       label: Is this an intentional demo vulnerability?
-      description: Check `DEMO.md` and search the code for a nearby `// INSECURE:` marker comment first.
+      description: Check `docs/vulnerabilities.md` and search the code for a nearby `// INSECURE:` marker comment first.
       options:
-        - "Yes — it's already documented in DEMO.md / marked INSECURE in code"
+        - "Yes — it's already documented in docs/vulnerabilities.md / marked INSECURE in code"
         - "No — this looks like a real, unintended vulnerability"
         - "Unsure"
     validations:

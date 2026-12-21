@@ -1,8 +1,9 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.0.1 → 1.0.2
-Bump rationale: Align the constitution heading with the current project identity.
+Version change: 1.0.2 → 1.0.3
+Bump rationale: Move vulnerability payload documentation from DEMO.md to docs/vulnerabilities.md
+and remediation-target documentation to the Aviator scenario guide.
 Principles defined:
   I.   Intentional Insecurity Is Sacrosanct (NON-NEGOTIABLE)
   II.  Documented Vulnerability Lifecycle
@@ -10,7 +11,7 @@ Principles defined:
   IV.  Fault-Tolerant Runtime Configuration
   V.   Fixable Bugs vs. Preserved Vulnerabilities
 Templates reviewed for alignment:
-  No template updates required.
+  ✅ spec, plan and tasks templates now reference docs/vulnerabilities.md.
 Follow-up TODOs: none.
 -->
 
@@ -40,13 +41,14 @@ code:
 
 Adding a new intentional vulnerability MUST also: add it to the `vulnerabilities` table in
 `packages/web/src/publicPages.tsx`; add a regression test in `packages/api/tests/vulnerabilities/`;
-and document exact payloads/expected results in `DEMO.md`.
+and document exact payloads/expected results in `docs/vulnerabilities.md`.
 
 Exception: Fortify Remediation Aviator branch-demo targets created from
 `demo-patches/fortify-remediate/` under `packages/api/src/remediationDemo/` are intentionally
 unmarked so Aviator can provide fix guidance for scanned findings. These patch-created
 files MAY be exposed only under the dedicated `/api/v3/remediation-demo` route prefix for SAST
-dataflow traceability, MUST NOT be linked from public UI, MUST be documented in `DEMO.md`, and
+dataflow traceability, MUST NOT be linked from public UI, MUST be documented in
+`docs/demos/02-aviator-pull-request.md`, and
 MUST only be committed/remediated when explicitly demonstrating `/fortify-remediate` on committed,
 scan-visible findings.
 
@@ -89,4 +91,4 @@ wording/clarification only) and prepending an updated Sync Impact Report comment
 this file. `.github/copilot-instructions.md` is the condensed, always-loaded summary of this
 document for AI coding agents; keep the two in sync when either changes.
 
-**Version**: 1.0.2 | **Ratified**: 2026-09-07 | **Last Amended**: 2026-12-21
+**Version**: 1.0.3 | **Ratified**: 2026-09-07 | **Last Amended**: 2026-12-21

@@ -24,7 +24,7 @@
 - [x] T008 Add `INSECURE:`/`Purpose:`/`Fix:` marker comment above the vulnerable order access code
 - [x] T009 Add IDOR table entry in `packages/web/src/publicPages.tsx`
 - [x] T010 Add order IDOR regression coverage under `packages/api/tests/vulnerabilities/`
-- [x] T011 Document exact IDOR payload and expected result in `DEMO.md`
+- [x] T011 Document exact IDOR payload and expected result in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

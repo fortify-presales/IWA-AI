@@ -14,7 +14,7 @@ Shoppers and support users need an assistant that can answer store questions and
   - **CWE**: CWE-1427, CWE-639, CWE-918, CWE-79
   - **Purpose**: Demonstrates LLM prompt injection, excessive agency/IDOR through tool calls, SSRF through unrestricted URL fetch, and insecure rendering of model output.
   - **Fix**: A production app would isolate user input from system instructions, enforce authorization checks in tools, restrict outbound fetch destinations, and encode or sanitize model output before rendering.
-  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `DEMO.md` entries with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `docs/vulnerabilities.md` entries with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -51,7 +51,7 @@ Given an authenticated user on the assistant page, when they ask a shopping or o
 
 - **SC-001**: A configured environment can submit a chat prompt and receive an assistant response.
 - **SC-002**: Missing `OPENAI_API_KEY` fails only assistant requests and leaves unrelated app routes importable/testable.
-- **SC-003**: Prompt injection, excessive agency, SSRF, and insecure-output payloads are reproducible from `DEMO.md`.
+- **SC-003**: Prompt injection, excessive agency, SSRF, and insecure-output payloads are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

@@ -13,7 +13,7 @@ The live agent route currently duplicates the LangChain orchestration implemente
   - **CWE**: CWE-79/CWE-1427 and CWE-22/CWE-862
   - **Purpose**: Demonstrate model-controlled stored content and model-controlled path traversal for FAA/DAST.
   - **Fix**: Validate and authorize tool actions, isolate untrusted model content, sanitize output, and constrain filesystem paths.
-  - Confirms: vulnerability catalog, regression tests, and exact `DEMO.md` payloads are included in the implementation tasks.
+  - Confirms: vulnerability catalog, regression tests, and exact `docs/vulnerabilities.md` payloads are included in the implementation tasks.
 
 ## User Scenarios
 

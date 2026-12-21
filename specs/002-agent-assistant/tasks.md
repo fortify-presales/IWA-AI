@@ -26,7 +26,7 @@
 - [x] T010 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above the vulnerable AI behavior
 - [x] T011 Add vulnerability table entries in `packages/web/src/publicPages.tsx`
 - [x] T012 Add regression tests in `packages/api/tests/vulnerabilities/agentPromptInjection.test.ts`, `agentExcessiveAgency.test.ts`, `agentSSRF.test.ts`, and `agentInsecureOutput.test.ts`
-- [x] T013 Document exact AI payloads and expected results in `DEMO.md`
+- [x] T013 Document exact AI payloads and expected results in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

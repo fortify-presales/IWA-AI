@@ -1,11 +1,19 @@
 # Feature Specification: Fortify Demo Workflows
 
 **Status**: Implemented | **Branch**: `main` | **Date**: 2026-09-08
-**Input**: Add demo vulnerabilities for `/fortify-change-review` and `/fortify-remediate`, including an Aviator-compatible remediation workaround.
+**Input**: Add Fortify change-review and remediation demonstrations, and a secure AI-assisted coding walkthrough.
 
 ## Overview
 
 This feature adds repeatable Fortify skill demonstrations for local change review and Fortify-backed remediation. Change-review demos are temporary patch fixtures, while remediation demos are committed, scan-visible targets that Fortify Remediation Aviator can fix.
+
+The secure AI-assisted coding walkthrough is a third scenario. It does not introduce an intentional
+vulnerability, and its example feature is implemented only during the demo.
+
+Together with Fortify Agentic Analyzer (FAA) analysis, these form four presenter scenarios
+indexed by `DEMO.md`: secure AI-assisted coding, assisted remediation with Fortify Aviator, and
+agentic analysis with FAA. Each scenario has its own guide under `docs/demos/`; vulnerability
+payloads are kept separately in `docs/vulnerabilities.md`.
 
 ## Is this an intentional vulnerability demonstration?
 
@@ -14,7 +22,7 @@ This feature adds repeatable Fortify skill demonstrations for local change revie
   - **CWE**: CWE-89 and CWE-918
   - **Purpose**: Demonstrate `/fortify-change-review` on local diffs, `/fortify-remediate` using Aviator fix guidance from committed Fortify findings, and CI Aviator remediation PR creation on the dedicated demo branch.
   - **Fix**: Use parameterized database access and restrict outbound server-side requests to approved destinations.
-  - Confirms: change-review vulnerabilities live in patch fixtures; remediation targets use the documented `packages/api/src/remediationDemo/` exception when the remediation patch is applied on a demo branch, and `DEMO.md` documents the branch workflow.
+  - Confirms: change-review vulnerabilities live in patch fixtures; remediation targets use the documented `packages/api/src/remediationDemo/` exception when the remediation patch is applied on a demo branch, and `docs/demos/02-aviator-pull-request.md` documents the branch workflow.
 
 ## User Scenarios
 
@@ -24,8 +32,10 @@ Given a clean working tree, when a demo operator applies a change-review patch, 
 
 ### Additional scenarios
 
-- Given committed remediation demo targets have been scanned, when a demo operator filters Fortify findings by `packages/api/src/remediationDemo`, then `/fortify-remediate` can target those issue IDs and use Aviator fix guidance.
+- Given committed remediation demo targets are pushed on a `demo/fortify-remediate-<fod|ssc>` feature branch, when the pipeline scan completes with Aviator remediations, then the pipeline pushes an Aviator remediation branch and opens a pull request into that feature branch.
+- Given remediation demo targets have already been scanned, when a developer filters Fortify findings by `packages/api/src/remediationDemo` in the IDE, then `fcli fod aviator apply-remediations`, `fcli aviator ssc apply-remediations`, or `/fortify-remediate` can preview and apply Aviator fixes for selected issue IDs.
 - Given normal runtime app usage, when users navigate the app, then remediation demo targets are reachable only through the dedicated `/api/v3/remediation-demo` API prefix and are not linked from public UI.
+- Given a compatible coding client and a disposable branch, when the presenter requests the barcode label exercise, the agent shows a live exact-version Debricked decision before changing dependencies and the actual Fortify Change Review on the final diff.
 
 ### Edge cases
 
@@ -35,11 +45,37 @@ Given a clean working tree, when a demo operator applies a change-review patch, 
 ## Functional Requirements
 
 - **FR-001**: The repository MUST provide committed patch fixtures for two `/fortify-change-review` demos: SQL injection and SSRF.
-- **FR-002**: The repository MUST provide PowerShell, Bash, and npm commands to list, apply, revert, and check patch-demo status.
+- **FR-002**: The repository MUST provide PowerShell and npm commands to list, apply, revert, and check patch-demo status.
 - **FR-003**: The repository MUST include a committed remediation patch fixture that creates TypeScript targets under `packages/api/src/remediationDemo/` for Fortify SAST/Aviator scans on a demo branch.
 - **FR-004**: Remediation targets MUST be scan-visible through the dedicated `/api/v3/remediation-demo` API prefix but not linked from public UI entries.
 - **FR-005**: Governance docs MUST describe the narrow exception allowing unmarked remediation targets.
-- **FR-006**: `DEMO.md` MUST document exact operator commands and Fortify issue-selection guidance.
+- **FR-006**: `DEMO.md` MUST index the four demo scenarios. Each guide under `docs/demos/` MUST
+  document prerequisites, reset, exact operator commands, expected evidence, and cleanup. The
+  remediation guide MUST cover both the CI pull-request path and IDE remediation of an existing
+  finding, including Fortify issue-selection guidance.
+- **FR-008**: Only a separate `Aviator-Remediation-PR` job, gated to pushes or manual runs of
+  `demo/fortify-remediate-<fod|ssc>`, MAY have `contents: write`. It pushes an Aviator remediation
+  branch and opens a pull request into the scanned demo branch. Scan jobs MUST remain read-only for
+  repository contents, and remediation MUST stay disabled on other branches.
+- **FR-007**: The secure coding walkthrough MUST use shared [agent instructions](../../AGENTS.md), require live tool evidence, and support clients that expose local STDIO MCP and the Fortify Change Review skill.
+
+## Synthetic inventory barcode-label exercise
+
+Implement only on the disposable branch. Add `POST /api/v3/admin/inventory/barcode-label` under the
+existing admin inventory router. Accept a JSON `itemId` consisting of the literal `DEMO-` prefix
+followed by 1–16 ASCII uppercase letters or digits. Reject missing, non-string, malformed, or
+overlength input with HTTP 400 before encoding. Do not trim or normalize input or echo rejected
+values.
+
+Return HTTP 200 with a Code 128 PNG containing only the validated ID. Use fixed rendering settings
+and generate the image in memory. Do not look up or change stock, persist files, call external
+services, or add UI. Use one maintained Node.js-compatible encoder after the live policy decision;
+no dependency is preapproved by this spec.
+
+Use focused Vitest/Supertest tests for the successful PNG response and signature, minimum and maximum
+ID lengths, invalid inputs (including trailing whitespace and a 17-character suffix), and the
+existing admin access boundary. Verify the decoded ID once with a trusted offline reader rather than
+adding a test decoder dependency. Do not change the existing MFA QR implementation.
 
 ## Out of Scope
 
@@ -49,10 +85,12 @@ Given a clean working tree, when a demo operator applies a change-review patch, 
 
 ## Success Criteria
 
-- **SC-001**: A demo operator can apply and revert each change-review patch from PowerShell or Bash.
+- **SC-001**: A demo operator can apply and revert each change-review patch from PowerShell or npm.
 - **SC-002**: `npm run build -w packages/api` succeeds with the committed remediation targets.
 - **SC-003**: Patch validation confirms remediation targets are unmarked and registered only through the dedicated demo API prefix after the remediation patch is applied.
 - **SC-004**: A Fortify scan can produce findings whose paths include `packages/api/src/remediationDemo` for `/fortify-remediate` targeting.
+- **SC-005**: The presenter can show the live policy decision before any dependency edit and the
+  real review and test results for the final feature diff, or clearly show why the demo stopped.
 
 ## Affected Packages
 

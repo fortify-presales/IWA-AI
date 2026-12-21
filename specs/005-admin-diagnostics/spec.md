@@ -14,7 +14,7 @@ Administrators need operational troubleshooting tools to inspect runtime state, 
   - **CWE**: CWE-78, CWE-95, CWE-918
   - **Purpose**: Demonstrates command injection, code injection, and server-side request forgery in high-privilege admin utilities.
   - **Fix**: A production app would remove shell/eval capabilities, replace them with constrained diagnostic operations, and restrict outbound network destinations through an allow-list.
-  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `DEMO.md` entries with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `docs/vulnerabilities.md` entries with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given an authenticated administrator, when they open the diagnostics area, then 
 
 - **SC-001**: An authenticated administrator can access command, diagnostic, log, and summary views.
 - **SC-002**: Diagnostic failures return visible error output without unhandled process errors.
-- **SC-003**: Command injection, eval injection, and SSRF demo payloads are reproducible from `DEMO.md`.
+- **SC-003**: Command injection, eval injection, and SSRF demo payloads are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

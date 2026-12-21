@@ -14,7 +14,7 @@ Customers need a way to share product feedback and ratings so other shoppers can
   - **CWE**: CWE-79
   - **Purpose**: Demonstrates stored cross-site scripting through user-generated review content rendered back to shoppers and admins.
   - **Fix**: A production app would encode review content on output or sanitize it with an allow-list HTML policy before storage/display.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given an authenticated customer viewing a product, when they submit a star ratin
 
 - **SC-001**: A logged-in customer can submit a product review from the storefront and see it reflected in product/account review views.
 - **SC-002**: An administrator can see submitted reviews from the admin interface.
-- **SC-003**: The stored-XSS demo payload and expected behavior are reproducible from `DEMO.md`.
+- **SC-003**: The stored-XSS demo payload and expected behavior are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

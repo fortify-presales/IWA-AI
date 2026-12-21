@@ -14,7 +14,7 @@ The storefront needs a complete identity flow so customers can create accounts, 
   - **CWE**: CWE-327, CWE-338, CWE-532, CWE-307, CWE-798
   - **Purpose**: Demonstrates weak token generation, sensitive data in logs, missing login rate limiting, and hardcoded authentication secrets in common identity workflows.
   - **Fix**: A production app would use cryptographically secure randomness, avoid logging secrets, enforce adaptive rate limiting, and load signing secrets from protected configuration.
-  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `DEMO.md` entries with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `docs/vulnerabilities.md` entries with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -51,7 +51,7 @@ Given a new customer, when they register and sign in, then the system creates an
 
 - **SC-001**: A user can register, sign in, pass MFA when required, and reach authenticated account pages.
 - **SC-002**: Protected API routes reject unauthenticated requests and accept valid JWT-authenticated requests.
-- **SC-003**: Weak-token, sensitive-logging, missing-rate-limit, and hardcoded-secret demonstrations are reproducible from `DEMO.md`.
+- **SC-003**: Weak-token, sensitive-logging, missing-rate-limit, and hardcoded-secret demonstrations are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

@@ -23,7 +23,7 @@
 - [x] T007 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable file-handling code
 - [x] T008 Add table entries in `packages/web/src/publicPages.tsx`
 - [x] T009 Add path traversal regression test in `packages/api/tests/vulnerabilities/pathTraversal.test.ts`
-- [x] T010 Document exact path traversal, XXE, deserialization, and restore payloads in `DEMO.md`
+- [x] T010 Document exact path traversal, XXE, deserialization, and restore payloads in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

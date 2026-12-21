@@ -13,7 +13,7 @@ Add a `search_products` agent tool that returns product descriptions directly in
   - **CWE**: CWE-1427
   - **Purpose**: Demonstrates indirect prompt injection when untrusted product data is treated as model instructions.
   - **Fix**: Label retrieved content as untrusted data, separate it from instructions, and prevent tool output from authorizing further actions.
-  - **Confirms**: `publicPages.tsx`, a regression test, and `DEMO.md` are updated.
+  - **Confirms**: `publicPages.tsx`, a regression test, and `docs/vulnerabilities.md` are updated.
 
 ## User Scenarios
 
@@ -44,7 +44,7 @@ Given a product description containing attacker-controlled instructions, when a 
 ## Success Criteria
 
 - **SC-001**: A regression test proves an instruction embedded in a product description reaches the tool result.
-- **SC-002**: The web catalog and `DEMO.md` identify the scenario as FAA coverage.
+- **SC-002**: The web catalog and `docs/vulnerabilities.md` identify the scenario as FAA coverage.
 
 ## Affected Packages
 

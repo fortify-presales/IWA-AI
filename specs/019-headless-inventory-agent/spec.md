@@ -34,7 +34,7 @@ The indirect-injection scenario extends the data trust-boundary example in
     deterministic server-side policies; require approval and enforce role, quantity, and spend limits;
     make order submission idempotent and persist tool effects atomically with job progress.
   - Confirms: `publicPages.tsx` table entries, regression tests under
-    `packages/api/tests/vulnerabilities/`, and `DEMO.md` entries with exact payloads are all planned
+    `packages/api/tests/vulnerabilities/`, and `docs/vulnerabilities.md` entries with exact payloads are all planned
     in this spec's tasks.
 
 ## User Scenarios
@@ -101,7 +101,7 @@ and records the decision, tool calls, and outcome for later inspection.
   - **Duplicate action on retry (CWE-841)**: retrying or resuming after an order side effect can
     create a second simulated order for the same decision because the operation is not idempotent.
 - **FR-009**: Each intentional weakness MUST have an `INSECURE:`/`Purpose:`/`Fix:` marker, a
-  regression test, a vulnerability catalog entry, and an exact `DEMO.md` payload with expected
+  regression test, a vulnerability catalog entry, and an exact `docs/vulnerabilities.md` payload with expected
   results.
 - **FR-010**: Live model inference to the operator-configured LLM provider is the worker's only
   permitted outbound network access. The worker MUST NOT expose a public chat interface or make

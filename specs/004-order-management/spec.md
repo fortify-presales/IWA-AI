@@ -14,7 +14,7 @@ The storefront needs a complete order lifecycle so users can convert cart items 
   - **CWE**: CWE-639
   - **Purpose**: Demonstrates insecure direct object reference and missing ownership checks on order retrieval.
   - **Fix**: A production app would enforce user ownership or role-based authorization before returning order details.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given a customer has items in their cart, when they complete checkout, then the 
 
 - **SC-001**: A user can complete checkout and see the resulting order in account history.
 - **SC-002**: Admin order views show order records across users.
-- **SC-003**: The IDOR demo payload and expected behavior are reproducible from `DEMO.md`.
+- **SC-003**: The IDOR demo payload and expected behavior are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

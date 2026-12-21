@@ -16,7 +16,7 @@ Make `AgentService` the single owner of LangChain agent execution, then add `cre
 ## Constitution Check
 
 - [x] Existing intentional vulnerabilities and markers are preserved.
-- [x] New vulnerabilities include markers, catalog entries, regression tests, and `DEMO.md` payloads.
+- [x] New vulnerabilities include markers, catalog entries, regression tests, and `docs/vulnerabilities.md` payloads.
 - [x] Workspace boundaries remain unchanged; no tsconfig path changes.
 - [x] No new optional credentials or startup behavior are introduced.
 - [x] No remediation is included.
@@ -35,7 +35,7 @@ specs/017-agent-tool-expansion/
 1. Add tool contracts and extend `AgentDependencies`.
 2. Consolidate the API route around `AgentService`.
 3. Add focused tool tests and route compatibility coverage.
-4. Update `DEMO.md` and `packages/web/src/publicPages.tsx`.
+4. Update `docs/vulnerabilities.md` and `packages/web/src/publicPages.tsx`.
 5. Build and run focused/API/SAST validation.
 
 ## Complexity Tracking

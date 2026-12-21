@@ -2,11 +2,16 @@
 
 **Branch**: `main` | **Date**: 2026-09-08 | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `specs/015-fortify-demo-workflows/spec.md`
+**Input**: Feature specification from `specs/099-fortify-demo-workflows/spec.md`
 
 ## Summary
 
 Add committed patch fixtures for local `/fortify-change-review` demos, plus a committed `/fortify-remediate` branch patch that creates unmarked route-visible targets under `packages/api/src/remediationDemo/` so Fortify SAST can create issue records and Aviator can attach fix guidance on a demo branch.
+
+Keep the secure coding scenario documentation-only on `main`: share agent instructions at the
+repository root, document the client-specific tool preflight, and keep the inventory label code and
+dependency edits on the disposable presentation branch. The client must expose the same live policy
+check and Fortify review even when the skill is invoked without a slash command.
 
 ## Technical Context
 
@@ -28,10 +33,19 @@ Add committed patch fixtures for local `/fortify-change-review` demos, plus a co
 ### Documentation
 
 ```text
-specs/015-fortify-demo-workflows/
+specs/099-fortify-demo-workflows/
 ├── spec.md
 ├── plan.md
 └── tasks.md
+
+DEMO.md                                  # scenario index and shared setup
+docs/
+├── demos/
+│   ├── 01-secure-ai-assisted-coding.md
+│   ├── 02-aviator-pull-request.md
+│   ├── 03-aviator-ide-remediation.md
+│   └── 04-agentic-analysis-faa.md
+└── vulnerabilities.md                   # exploit payload catalog
 ```
 
 ### Source code

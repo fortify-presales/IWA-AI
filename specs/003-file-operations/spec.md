@@ -14,7 +14,7 @@ Users need account-level file operations for uploads, downloads, XML imports, an
   - **CWE**: CWE-22, CWE-611, CWE-502
   - **Purpose**: Demonstrates path traversal, XML external entity processing, insecure deserialization, and archive restore traversal risks in common file-handling workflows.
   - **Fix**: A production app would canonicalize and constrain paths, disable external XML entity resolution, avoid unsafe deserialization formats, and validate archive extraction paths.
-  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `DEMO.md` entries with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression tests under `packages/api/tests/vulnerabilities/`, and `docs/vulnerabilities.md` entries with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 

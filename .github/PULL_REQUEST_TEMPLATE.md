@@ -13,12 +13,12 @@
 
 - [ ] No documented/intentional vulnerability was fixed, sanitized, or removed (Constitution
       Principle I) — if this PR *intentionally* changes vulnerability behavior, that's called out
-      above and reflected in `DEMO.md`.
+      above and reflected in `docs/vulnerabilities.md`.
 - [ ] If this PR adds a new intentional vulnerability: `INSECURE:`/`Purpose:`/`Fix:` marker added,
       `packages/web/src/publicPages.tsx` table updated, regression test added under
-      `packages/api/tests/vulnerabilities/`, and `DEMO.md` updated with exact payloads.
+      `packages/api/tests/vulnerabilities/`, and `docs/vulnerabilities.md` updated with exact payloads.
 - [ ] `npm run build` and `npm run lint` pass locally.
-- [ ] Relevant docs updated (`README.md`, `.env.example`, `DEMO.md`) if behavior/config changed.
+- [ ] Relevant docs updated (`README.md`, `.env.example`, `docs/vulnerabilities.md`) if behavior/config changed.
 
 ## FAA risk scoring
 

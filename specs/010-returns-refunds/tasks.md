@@ -25,7 +25,7 @@
 - [ ] T009 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable returns/refunds code
 - [ ] T010 Add returns/refunds vulnerability table entries in `packages/web/src/publicPages.tsx`
 - [ ] T011 Add IDOR, over-refund, and stored-XSS tests in `packages/api/tests/vulnerabilities/returnsRefunds.test.ts`
-- [ ] T012 Document exact returns/refunds payloads and expected results in `DEMO.md`
+- [ ] T012 Document exact returns/refunds payloads and expected results in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

@@ -20,7 +20,7 @@ Add a new `@iwa/agent` workspace that wraps the LangChain/OpenAI model and expos
 *GATE: must pass before implementation starts; re-check if the plan changes materially.*
 
 - [x] **I. Intentional Insecurity Is Sacrosanct** — no existing `INSECURE:` marker, vulnerability table entry, or pinned vulnerable dependency is fixed, removed, or weakened by this plan.
-- [x] **II. Documented Vulnerability Lifecycle** — the marker comment, `publicPages.tsx` entry, regression tests, and `DEMO.md` entries are all scheduled as tasks.
+- [x] **II. Documented Vulnerability Lifecycle** — the marker comment, `publicPages.tsx` entry, regression tests, and `docs/vulnerabilities.md` entries are all scheduled as tasks.
 - [x] **III. Monorepo Workspace Boundaries** — build order remains `shared → agent → web → api`; package-local tsconfig path options remain in leaf configs.
 - [x] **IV. Fault-Tolerant Runtime Configuration** — `OPENAI_API_KEY` is read by lazily constructed assistant code and fails only assistant requests.
 - [x] **V. Fixable Bugs vs. Preserved Vulnerabilities** — no unrelated hardening or vulnerability retirement is included.

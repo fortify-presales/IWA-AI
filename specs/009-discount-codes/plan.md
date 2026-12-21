@@ -20,7 +20,7 @@ Add promotion management for administrators and checkout discount redemption for
 *GATE: must pass before implementation starts; re-check if the plan changes materially.*
 
 - [x] **I. Intentional Insecurity Is Sacrosanct** — no existing `INSECURE:` marker, vulnerability table entry, or pinned vulnerable dependency is fixed, removed, or weakened by this plan.
-- [x] **II. Documented Vulnerability Lifecycle** — the marker comments, `publicPages.tsx` entries, regression tests, and `DEMO.md` entries are scheduled as tasks.
+- [x] **II. Documented Vulnerability Lifecycle** — the marker comments, `publicPages.tsx` entries, regression tests, and `docs/vulnerabilities.md` entries are scheduled as tasks.
 - [x] **III. Monorepo Workspace Boundaries** — changes stay inside existing `packages/api` and `packages/web` workspaces; no path options added to `tsconfig.base.json`.
 - [x] **IV. Fault-Tolerant Runtime Configuration** — no new optional external credential is introduced.
 - [x] **V. Fixable Bugs vs. Preserved Vulnerabilities** — no unrelated hardening or vulnerability retirement is included.

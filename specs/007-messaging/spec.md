@@ -14,7 +14,7 @@ Users need a simple way to send account messages and track responses, while admi
   - **CWE**: CWE-79
   - **Purpose**: Demonstrates stored cross-site scripting through message content rendered back in user and admin message views.
   - **Fix**: A production app would encode message content on output or sanitize it with an allow-list HTML policy before storage/display.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -51,7 +51,7 @@ Given an authenticated user, when they submit a message from the account area, t
 - **SC-001**: A user can submit a message and see it in the account messages view.
 - **SC-002**: Unread counts update when messages are created and read.
 - **SC-003**: An administrator can view submitted messages.
-- **SC-004**: The stored-XSS message payload and expected behavior are reproducible from `DEMO.md`.
+- **SC-004**: The stored-XSS message payload and expected behavior are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

@@ -14,7 +14,7 @@ Store administrators need to create promotional discount codes, and customers ne
   - **CWE**: CWE-89, CWE-639, CWE-79
   - **Purpose**: Demonstrates SQL injection in promotion search, authorization bypass in discount redemption, and stored XSS in promotion descriptions.
   - **Fix**: A production app would use parameterized queries, enforce promotion eligibility and role checks, and encode or sanitize promotion descriptions.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given a customer has items in their cart, when they apply a valid discount code,
 
 - **SC-001**: An administrator can create a discount code and see it in the admin promotion list.
 - **SC-002**: A customer can apply a valid code and see the adjusted checkout total.
-- **SC-003**: SQL injection, authorization-bypass, and stored-XSS payloads are reproducible from `DEMO.md`.
+- **SC-003**: SQL injection, authorization-bypass, and stored-XSS payloads are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

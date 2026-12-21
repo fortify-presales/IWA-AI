@@ -186,7 +186,9 @@ Because this is an intentionally vulnerable app with XSS demos, use a restricted
 
 Visit `/app/vulnerabilities` in the running app for the full list of planted vulnerabilities with reproduction steps.
 Legacy browser routes redirect to their React `/app/*` equivalents during the frontend migration.
-See [DEMO.md](DEMO.md) for detailed exploitation walkthroughs.
+See the [vulnerability catalog](docs/vulnerabilities.md) for exact exploitation payloads, and
+[DEMO.md](DEMO.md) for the Fortify demo scenarios: secure AI-assisted coding, assisted remediation
+with Fortify Aviator, and agentic analysis with FAA.
 
 ## Frontend Runtime
 
@@ -212,6 +214,32 @@ pwsh -File .\bin\debricked-scan.ps1
 # Fortify Agentic Analyzer (choose both, ssc, or fod)
 pwsh -File .\bin\faa-scan.ps1 -Target fod
 ```
+
+## Secure AI-Assisted Coding Across IDEs
+
+The [walkthrough](docs/demos/01-secure-ai-assisted-coding.md) uses the same [agent instructions](AGENTS.md)
+in any client that can read workspace instructions, call local STDIO MCP tools, and run the actual
+Fortify Change Review skill. Install and verify both tools in the coding agent you plan to use;
+MCP support alone does not provide the review skill.
+
+1. Install the current [Fortify SCA CLI](https://docs.debricked.com/tools-and-integrations/cli/debricked-cli/configure-mcp-servers).
+   Confirm that the repository is registered and has a policy in an authorized Fortify SCA workspace.
+   Sign in locally with `debricked auth login`. Do not put an access token in workspace settings.
+2. Add a local STDIO MCP server named `debricked` in your client's MCP settings. Set the command to
+   the installed `debricked` executable (use its full path if the IDE cannot find it) and the arguments
+   to `["mcp", "start"]`. Use the repository root as the working directory if the client exposes that
+   setting. Use the client's configuration format: e.g., `.vscode/mcp.json` with `servers` in
+   VS Code, `.cursor/mcp.json` with `mcpServers` in Cursor, or [JetBrains AI Assistant's STDIO settings](https://www.jetbrains.com/help/ai-assistant/mcp.html#connect-to-an-mcp-server).
+   Keep MCP settings local. The CLI's `mcp setup` command also writes client-specific instructions;
+   manual setup avoids duplicating the shared instructions.
+3. Start a fresh agent session at the repository root. Verify that it reads `AGENTS.md`, or attach it
+   explicitly if the client does not load it automatically. Check that the enabled MCP tool list
+   includes `check_dependency_policy_compliance`. Install or enable a trusted copy of the
+   `fortify-change-review` skill through the client's skill mechanism. Use the slash command if
+   provided, or invoke the same installed skill through the client's skill picker or agent interface.
+
+If a client cannot run either live check, use a client that can for the full demo. Instructions
+don't enforce or verify tool use; show the actual tool invocation and result in the session.
 
 ## End-to-End Tests
 

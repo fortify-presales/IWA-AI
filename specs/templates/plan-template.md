@@ -22,7 +22,7 @@
 - [ ] **I. Intentional Insecurity Is Sacrosanct** — no existing `INSECURE:` marker, vulnerability
       table entry, or pinned vulnerable dependency is fixed, removed, or weakened by this plan.
 - [ ] **II. Documented Vulnerability Lifecycle** — if this feature intentionally introduces a
-      vulnerability, the marker comment, `publicPages.tsx` entry, regression test, and `DEMO.md`
+      vulnerability, the marker comment, `publicPages.tsx` entry, regression test, and `docs/vulnerabilities.md`
       entry are all scheduled as tasks.
 - [ ] **III. Monorepo Workspace Boundaries** — new/changed packages build in dependency order
       (`shared → agent → web → api`); no path options added to `tsconfig.base.json`.

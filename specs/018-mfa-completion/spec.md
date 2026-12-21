@@ -25,7 +25,7 @@ surface so the behaviour is reachable from Postman and DAST.
     challenge succeeds, gate every route on an "MFA satisfied" flag, rate limit code verification,
     generate secrets from `crypto.randomBytes()`, encrypt secrets at rest, never return or log them, and
     require re-authentication plus verified recovery codes before disabling MFA.
-  - Confirms: vulnerability catalog, regression tests, and exact `DEMO.md` payloads are included in the
+  - Confirms: vulnerability catalog, regression tests, and exact `docs/vulnerabilities.md` payloads are included in the
     implementation tasks.
 
 ## User Scenarios
@@ -68,7 +68,7 @@ and entering a valid authenticator code completes the login.
   and no `mfaCode` is supplied.
 - **FR-008**: All MFA logic MUST be centralised in a single `MfaService` so SAST dataflow is traceable.
 - **FR-009**: Every intentional weakness MUST carry the `INSECURE:/Purpose:/Fix:` marker block.
-- **FR-010**: The vulnerability catalog, regression tests and `DEMO.md` MUST cover each new CWE.
+- **FR-010**: The vulnerability catalog, regression tests and `docs/vulnerabilities.md` MUST cover each new CWE.
 
 ## Out of Scope
 
@@ -82,7 +82,7 @@ and entering a valid authenticator code completes the login.
 - **SC-001**: `npm run build` succeeds for the workspace.
 - **SC-002**: `npm run test:vulns -w packages/api` passes, including the new `mfa.test.ts`.
 - **SC-003**: A browser login as `user1` completes through the TOTP challenge using the displayed code.
-- **SC-004**: Each of the six grouped MFA catalog scenarios can be reproduced with the detailed `DEMO.md` payloads.
+- **SC-004**: Each of the six grouped MFA catalog scenarios can be reproduced with the detailed `docs/vulnerabilities.md` payloads.
 
 ## Affected Packages
 

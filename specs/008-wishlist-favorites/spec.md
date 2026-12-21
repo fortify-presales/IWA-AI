@@ -14,7 +14,7 @@ Customers need a way to save products for later purchase and manage favorites fr
   - **CWE**: CWE-79, CWE-639
   - **Purpose**: Demonstrates stored cross-site scripting through wishlist notes and insecure direct object reference through unrestricted wishlist access.
   - **Fix**: A production app would encode or sanitize wishlist notes and enforce owner/public-share authorization before returning wishlist data.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given an authenticated customer viewing a product, when they add it to their wis
 
 - **SC-001**: A logged-in user can add a product to a wishlist and later remove it.
 - **SC-002**: Wishlist items are visible from the account area.
-- **SC-003**: Wishlist XSS and IDOR demo payloads are reproducible from `DEMO.md`.
+- **SC-003**: Wishlist XSS and IDOR demo payloads are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

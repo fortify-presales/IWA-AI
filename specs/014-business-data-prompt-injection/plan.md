@@ -16,7 +16,7 @@ Add a product-search tool that returns product descriptions to the LLM without l
 ## Constitution Check
 
 - [x] **I. Intentional Insecurity Is Sacrosanct** — existing demonstrations remain unchanged.
-- [x] **II. Documented Vulnerability Lifecycle** — marker, catalog entry, regression test, and `DEMO.md` entry are included.
+- [x] **II. Documented Vulnerability Lifecycle** — marker, catalog entry, regression test, and `docs/vulnerabilities.md` entry are included.
 - [x] **III. Monorepo Workspace Boundaries** — agent builds before API; no shared path configuration changes.
 - [x] **IV. Fault-Tolerant Runtime Configuration** — no new credentials.
 - [x] **V. Fixable Bugs vs. Preserved Vulnerabilities** — the trust-boundary weakness is intentional.

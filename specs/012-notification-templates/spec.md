@@ -14,7 +14,7 @@ Administrators need to customize notification templates for order confirmations,
   - **CWE**: CWE-1336, CWE-148, CWE-200
   - **Purpose**: Demonstrates server-side template injection, email header injection, and information exposure through raw notification previews.
   - **Fix**: A production app would use a constrained template language, validate email headers, sandbox rendering, and avoid previewing sensitive token values.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given an authenticated administrator, when they edit an order confirmation templ
 
 - **SC-001**: An administrator can edit a template and preview rendered output.
 - **SC-002**: Supported notification sends use the stored template content.
-- **SC-003**: SSTI, header-injection, and preview information-exposure payloads are reproducible from `DEMO.md`.
+- **SC-003**: SSTI, header-injection, and preview information-exposure payloads are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

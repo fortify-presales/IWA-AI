@@ -89,7 +89,7 @@ _GATE: passed for the documentation-only scope; re-check before any future imple
 - [x] **I. Intentional Insecurity Is Sacrosanct** — no existing `INSECURE:` marker, vulnerability table
       entry, implementation, or pinned vulnerable dependency is changed.
 - [x] **II. Documented Vulnerability Lifecycle** — this documentation adds no vulnerability. The deferred
-      backlog requires markers, catalog treatment, regression tests, and `DEMO.md` payloads for every future
+      backlog requires markers, catalog treatment, regression tests, and `docs/vulnerabilities.md` payloads for every future
       intentional vulnerability.
 - [x] **III. Monorepo Workspace Boundaries** — no package or build configuration changes are made. The future
       recommendation stays within the existing `@iwa/api` workspace.
@@ -125,7 +125,7 @@ packages/
 - Confirm the folder contains exactly the three required Markdown files.
 - Confirm all current-scope requirements and success criteria are documentation-verifiable.
 - Confirm future implementation tasks remain unchecked.
-- Confirm no executable file, dependency manifest, test, scan artifact, `DEMO.md`, or vulnerability catalog
+- Confirm no executable file, dependency manifest, test, scan artifact, `docs/vulnerabilities.md`, or vulnerability catalog
   file changes in this feature.
 - Confirm the linked GitHub feature issue points to this folder and this spec references the assigned issue.
 

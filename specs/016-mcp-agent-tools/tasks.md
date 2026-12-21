@@ -36,7 +36,7 @@ MCP task below requires a separate approved implementation issue or pull request
 - [ ] T015 Add `INSECURE:`/`Purpose:`/`Fix:` marker blocks above every distinct intentional MCP vulnerability
 - [ ] T016 Add deterministic MCP regression tests under `packages/api/tests/vulnerabilities/`
 - [ ] T017 Add or amend rows in `packages/web/src/publicPages.tsx` without counting existing root causes as new vulnerabilities
-- [ ] T018 Document exact MCP payloads and expected results in `DEMO.md`
+- [ ] T018 Document exact MCP payloads and expected results in `docs/vulnerabilities.md`
 - [ ] T019 Apply `SAST` or `FAA` tooling labels only where fresh analyzer artifacts provide supporting evidence
 
 ## Phase 5: Deferred Protocol and Runtime Validation
@@ -54,7 +54,7 @@ MCP task below requires a separate approved implementation issue or pull request
 - [ ] T027 Run `bin/faa-scan.ps1` and retain the new FAA SARIF
 - [ ] T028 Compare findings by analyzer, category, source, sink, path, and dataflow against the baseline
 - [ ] T029 Document unsupported or negative MCP analyzer results without adding unrelated vulnerable sinks
-- [ ] T030 Finalize conditional catalog and `DEMO.md` tooling labels from the evidence decision record
+- [ ] T030 Finalize conditional catalog and `docs/vulnerabilities.md` tooling labels from the evidence decision record
 
 ## Dependencies
 

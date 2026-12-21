@@ -1,6 +1,6 @@
 # Tasks: Fortify Demo Workflows
 
-**Input**: Design documents from `specs/015-fortify-demo-workflows/` (`spec.md`, `plan.md`)
+**Input**: Design documents from `specs/099-fortify-demo-workflows/` (`spec.md`, `plan.md`)
 **Tests**: Validate patch application in both the baseline and patch-applied demo branch states.
 
 ## Format
@@ -28,9 +28,9 @@
 
 ## Phase 4: Workflow and Documentation
 
-- [x] T011 Enable `.github/workflows/fod-scan.yml` Aviator remediations only for manual runs on `demo/fortify-remediate-fod`
-- [x] T012 Document exact demo workflows in `DEMO.md`
-- [x] T013 Add this spec set under `specs/015-fortify-demo-workflows/`
+- [x] T011 Enable Aviator remediations in `.github/workflows/fod.yml` and `.github/workflows/scancentral.yml` only for pushes and manual runs on `demo/fortify-remediate-fod` and `demo/fortify-remediate-ssc`
+- [x] T012 Document exact demo workflows in the `docs/demos/` scenario guides
+- [x] T013 Add this spec set under `specs/099-fortify-demo-workflows/`
 
 ## Phase 5: Validation
 
@@ -42,6 +42,23 @@
 ## Phase 6: PowerShell-Only Script Maintenance
 
 - [x] T018 Remove duplicate Bash variants and obsolete container/FoD wrappers; update the retained PowerShell entry points and their callers
+
+## Phase 7: Secure AI-Assisted Coding Walkthrough
+
+- [x] T019 Define the synthetic label exercise in `spec.md` and the shared policy in root `AGENTS.md`.
+- [x] T020 Document the cross-IDE tool setup in `README.md` and the evidence to show in `docs/demos/01-secure-ai-assisted-coding.md`.
+- [ ] T021 Rehearse on a disposable branch in VS Code and at least one other compatible client; verify live tool evidence and focused test results before claiming support for that client.
+
+## Phase 8: Scenario-Based Demo Documentation
+
+- [x] T022 Split `DEMO.md` into a scenario index, `docs/demos/` scenario guides, and the `docs/vulnerabilities.md` payload catalog; remove dated scan snapshots.
+- [x] T023 Retarget governance, templates, specs, and scan-package excludes from `DEMO.md` to the new locations.
+
+## Phase 9: Aviator Remediation Scenarios
+
+- [x] T024 Split Aviator remediation into distinct scenarios: `docs/demos/02-aviator-pull-request.md` (CI pull request into the feature branch) and `docs/demos/03-aviator-ide-remediation.md` (IDE `apply-remediations` preview and selective apply); renumber FAA to `docs/demos/04-agentic-analysis-faa.md`.
+- [x] T025 Move remediation pushes into a demo-branch-only `Aviator-Remediation-PR` job with `contents: write`; keep the FoD and ScanCentral scan jobs read-only.
+- [ ] T026 Rehearse Scenario 2 on FoD and SSC; confirm the remediation branch, pull request, and rescan after merge.
 
 ## Dependencies
 

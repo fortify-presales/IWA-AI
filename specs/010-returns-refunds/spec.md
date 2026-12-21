@@ -14,7 +14,7 @@ Customers need a way to request returns for ordered products and track refund st
   - **CWE**: CWE-639, CWE-79
   - **Purpose**: Demonstrates IDOR in return/refund access and stored XSS through return reason/comment fields, plus a business-logic over-refund scenario.
   - **Fix**: A production app would enforce order ownership, constrain refund amounts to eligible order totals, and encode or sanitize return comments.
-  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+  - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`, and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 
@@ -50,7 +50,7 @@ Given a customer has a completed order, when they request a return for an item, 
 
 - **SC-001**: A user can request a return from an eligible order and see it in account returns.
 - **SC-002**: An administrator can process a return and update refund status.
-- **SC-003**: IDOR, stored-XSS, and over-refund demo cases are reproducible from `DEMO.md`.
+- **SC-003**: IDOR, stored-XSS, and over-refund demo cases are reproducible from `docs/vulnerabilities.md`.
 
 ## Affected Packages
 

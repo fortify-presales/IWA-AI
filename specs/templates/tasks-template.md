@@ -31,7 +31,7 @@
 - [ ] T005 Add `INSECURE:`/`Purpose:`/`Fix:` marker comment above the vulnerable code
 - [ ] T006 Add table entry in `packages/web/src/publicPages.tsx`
 - [ ] T007 Add regression test in `packages/api/tests/vulnerabilities/`
-- [ ] T008 Document exact payload and expected result in `DEMO.md`
+- [ ] T008 Document exact payload and expected result in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

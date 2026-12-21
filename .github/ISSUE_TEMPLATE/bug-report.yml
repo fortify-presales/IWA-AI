@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         ⚠️ If this is about one of the app's *intentional* vulnerabilities (anything documented in
-        `DEMO.md` or marked `// INSECURE:` in the code), please use the **Security Finding** template
+        `docs/vulnerabilities.md` or marked `// INSECURE:` in the code), please use the **Security Finding** template
         instead — those are not bugs and must not be "fixed" (see Constitution Principle I).
   - type: input
     id: affected-package

@@ -20,7 +20,7 @@ across database resets. The challenge screen and profile page intentionally surf
 ## Constitution Check
 
 - [x] Existing intentional vulnerabilities and markers are preserved.
-- [x] New vulnerabilities include markers, catalog entries, regression tests, and `DEMO.md` payloads.
+- [x] New vulnerabilities include markers, catalog entries, regression tests, and `docs/vulnerabilities.md` payloads.
 - [x] Workspace boundaries remain unchanged; no tsconfig path changes.
 - [x] No new optional credentials or startup behavior are introduced.
 - [x] No remediation is included.
@@ -44,7 +44,7 @@ specs/018-mfa-completion/
 4. Add the `/api/v3/mfa` router, the `202` MFA step on `POST /api/v3/site/sign-in`, and the MFA block on
    `GET /api/v3/account/summary`.
 5. Rebuild the challenge, security and profile pages; add supporting styles.
-6. Update `packages/web/src/publicPages.tsx`, `DEMO.md`, the Postman collection, and the Playwright login
+6. Update `packages/web/src/publicPages.tsx`, `docs/vulnerabilities.md`, the Postman collection, and the Playwright login
    helper; add `packages/api/tests/vulnerabilities/mfa.test.ts`.
 7. Build and run the vulnerability suite.
 

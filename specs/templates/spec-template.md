@@ -15,7 +15,7 @@
   - **Purpose**: [what security tool/lesson this demonstrates]
   - **Fix**: [how a real production app would remediate this]
   - Confirms: `publicPages.tsx` table entry, regression test under `packages/api/tests/vulnerabilities/`,
-    and a `DEMO.md` entry with exact payloads are all planned in this spec's tasks.
+    and a `docs/vulnerabilities.md` entry with exact payloads are all planned in this spec's tasks.
 
 ## User Scenarios
 

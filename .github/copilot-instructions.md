@@ -22,7 +22,7 @@ Every intentional vulnerability MUST have this comment block immediately above i
 1. Add the marker comment as shown above.
 2. Add the vulnerability to `packages/web/src/publicPages.tsx` (the `vulnerabilities` table rendered by `VulnerabilitiesPage`).
 3. Add a regression test in `packages/api/tests/vulnerabilities/`.
-4. Document it in `DEMO.md` with exact payloads and expected results.
+4. Document it in `docs/vulnerabilities.md` with exact payloads and expected results.
 
 Exception: Fortify Remediation Aviator branch-demo targets created from `demo-patches/fortify-remediate/` under `packages/api/src/remediationDemo/` are intentionally unmarked so Aviator can provide fix guidance for scanned findings. Do not add `INSECURE:` markers to those patch-created files. They may be exposed only under `/api/v3/remediation-demo` for SAST dataflow traceability, must not be linked from public UI, and should only be committed/remediated when explicitly demonstrating `/fortify-remediate`.
 
@@ -43,6 +43,10 @@ When using `/fortify-remediate`, ScanCentral-created SAST finding paths may be p
 Non-trivial features should have a `specs/<NNN>-<feature-slug>/` folder with `spec.md`, `plan.md`,
 and `tasks.md`, copied from `specs/templates/`. Read `specs/memory/constitution.md` first — it is
 the source of truth for the principles condensed above. See `specs/README.md` for the full workflow.
+
+## Secure AI-Assisted Coding Demo
+
+Follow the shared [agent instructions](../AGENTS.md#secure-ai-assisted-coding-demo) for the dependency policy check and Fortify Change Review. These demo rules are shared with other coding clients.
 
 ## Commit Messages
 

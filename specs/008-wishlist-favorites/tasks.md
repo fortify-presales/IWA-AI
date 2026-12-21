@@ -24,7 +24,7 @@
 - [ ] T008 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable wishlist access/rendering code
 - [ ] T009 Add wishlist vulnerability table entries in `packages/web/src/publicPages.tsx`
 - [ ] T010 Add wishlist XSS and IDOR regression tests in `packages/api/tests/vulnerabilities/wishlist.test.ts`
-- [ ] T011 Document exact wishlist payloads and expected results in `DEMO.md`
+- [ ] T011 Document exact wishlist payloads and expected results in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

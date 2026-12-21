@@ -25,7 +25,7 @@
 - [ ] T009 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable discount-code code
 - [ ] T010 Add discount-code vulnerability table entries in `packages/web/src/publicPages.tsx`
 - [ ] T011 Add SQL injection, redemption bypass, and stored-XSS tests in `packages/api/tests/vulnerabilities/discountCodes.test.ts`
-- [ ] T012 Document exact discount-code payloads and expected results in `DEMO.md`
+- [ ] T012 Document exact discount-code payloads and expected results in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 

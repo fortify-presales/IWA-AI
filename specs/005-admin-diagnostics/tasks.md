@@ -24,7 +24,7 @@
 - [x] T008 Add `INSECURE:`/`Purpose:`/`Fix:` marker comments above vulnerable diagnostic code
 - [x] T009 Add command injection, code injection, and SSRF table entries in `packages/web/src/publicPages.tsx`
 - [x] T010 Add admin diagnostic regression coverage under `packages/api/tests/vulnerabilities/`
-- [x] T011 Document exact diagnostic payloads and expected results in `DEMO.md`
+- [x] T011 Document exact diagnostic payloads and expected results in `docs/vulnerabilities.md`
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 
