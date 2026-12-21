@@ -20,10 +20,10 @@ This scenario also creates the scanned findings used by
   with `contents: write` and `pull-requests: write` to push the remediation branch and open the
   pull request. It doesn't install dependencies or build the code.
 
-| Platform | Feature branch (triggers remediation) | Release / application version |
-| --- | --- | --- |
-| FoD | `demo/fortify-remediate-fod` | `fortify-presales/IWA-AI:demo/fortify-remediate-fod` |
-| SSC | `demo/fortify-remediate-ssc` | `fortify-presales/IWA-AI:demo/fortify-remediate-ssc` |
+| Platform | Feature branch (triggers remediation) | Release / application version                          |
+| -------- | ------------------------------------- | ------------------------------------------------------ |
+| FoD      | `demo/fortify-remediate-fod`        | `fortify-presales/IWA-AI:demo/fortify-remediate-fod` |
+| SSC      | `demo/fortify-remediate-ssc`        | `fortify-presales/IWA-AI:demo/fortify-remediate-ssc` |
 
 Aviator remediation pull requests are created only by pushes or manual runs of these branches. Other
 branches receive Aviator audits, but their scan jobs have read-only repository access and never
@@ -84,11 +84,11 @@ local branch before merging the Aviator pull request.
 
 ## Expected evidence
 
-| Checkpoint | What the audience should see |
-| --- | --- |
-| Scan | SAST issues for `packages/api/src/remediationDemo` in FoD/SSC and the job summary |
+| Checkpoint               | What the audience should see                                                                                                      |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Scan                     | SAST issues for `packages/api/src/remediationDemo` in FoD/SSC and the job summary                                               |
 | Remediation pull request | A pull request from the Aviator remediation branch into `demo/fortify-remediate-<platform>`, with only remediated files changed |
-| Rescan | The merged fixes start a feature-branch scan that removes the fixed issues |
+| Rescan                   | The merged fixes start a feature-branch scan that removes the fixed issues                                                        |
 
 ## Talking points
 
