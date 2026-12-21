@@ -48,7 +48,7 @@ Expect HTTP `200`. For browser testing, use [Railway SSH port forwarding](https:
 - **Stop:** Verify the linked environment with `railway status`, then run `railway down --service iwa-ai` and confirm. This removes the latest successful deployment, not the service or project.
 - **Data:** The default SQLite databases and uploads are under `/app/data`. Treat them as disposable unless you attach a volume there. Set `RESET_DATA_ON_START=true` only when you want every container start to clear the demo databases, uploads, and restore files, even on a volume.
 
-The [nightly restart workflow](.github/workflows/restart-railway.yml) is for internal project use only. It is not needed for CLI deployments.
+The [nightly reset workflow](.github/workflows/nightly-reset.yml) is for internal project use only. It is not needed for CLI deployments.
 
 See the [Railway CLI guide](https://docs.railway.com/cli) for more commands.
 

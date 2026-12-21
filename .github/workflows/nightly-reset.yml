@@ -7,6 +7,7 @@ on:
 jobs:
   restart:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Install Railway CLI
         run: npm install --global @railway/cli
@@ -17,7 +18,8 @@ jobs:
             echo "::error::Set the RAILWAY_SERVICE repository variable to the Railway service name or ID."
             exit 1
           fi
-          railway restart --yes --service "$RAILWAY_SERVICE"
+          # --json returns once the restart is accepted instead of waiting on a status stream that can hang.
+          railway restart --yes --json --service "$RAILWAY_SERVICE"
         env:
           # Must be a Railway *Project Token* (scoped to project + environment) so no `railway link` is needed.
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
