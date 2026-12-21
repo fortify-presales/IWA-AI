@@ -97,7 +97,7 @@ The workflow uses Azure Resource Manager authentication instead of an App Servic
 
 ```bash
 az ad sp create-for-rbac \
-  --name "iwa-nodejs-github-deploy" \
+  --name "iwa-ai-github-deploy" \
   --role Contributor \
   --scopes "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Web/sites/<web-app-name>" \
   --sdk-auth

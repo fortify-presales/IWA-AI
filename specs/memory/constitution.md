@@ -1,9 +1,8 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.0.0 → 1.0.1
-Bump rationale: Clarify normalization of ScanCentral's artificial Src/ prefix for Fortify
-  Remediation Aviator finding paths.
+Version change: 1.0.1 → 1.0.2
+Bump rationale: Align the constitution heading with the current project identity.
 Principles defined:
   I.   Intentional Insecurity Is Sacrosanct (NON-NEGOTIABLE)
   II.  Documented Vulnerability Lifecycle
@@ -15,7 +14,7 @@ Templates reviewed for alignment:
 Follow-up TODOs: none.
 -->
 
-# IWA-NodeJS Constitution
+# IWA-AI Constitution
 
 ## Core Principles
 
@@ -90,4 +89,4 @@ wording/clarification only) and prepending an updated Sync Impact Report comment
 this file. `.github/copilot-instructions.md` is the condensed, always-loaded summary of this
 document for AI coding agents; keep the two in sync when either changes.
 
-**Version**: 1.0.1 | **Ratified**: 2026-09-07 | **Last Amended**: 2026-09-09
+**Version**: 1.0.2 | **Ratified**: 2026-09-07 | **Last Amended**: 2026-12-21

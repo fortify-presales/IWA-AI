@@ -1,4 +1,4 @@
-# Copilot Instructions for IWA-NodeJS
+# Copilot Instructions for IWA-AI
 
 ## ⚠️ CRITICAL: This is an Intentionally Vulnerable Application
 

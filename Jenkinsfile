@@ -5,8 +5,9 @@ pipeline {
         nodejs 'NodeJS-20'
     }
 
+    // Jenkins agents must have PowerShell 7 available as `pwsh` for scan stages.
     environment {
-        APP_NAME = 'iwa-nodejs'
+        APP_NAME = 'iwa-ai'
         FOD_URL = 'https://ams.fortify.com'
     }
 
@@ -31,7 +32,7 @@ pipeline {
             when { branch 'main' }
             steps {
                 withCredentials([string(credentialsId: 'SC_SAST_TOKEN', variable: 'SC_SAST_TOKEN')]) {
-                    sh './bin/scancentral-sast-scan.sh'
+                    sh 'pwsh -NoLogo -NoProfile -File ./bin/scancentral-sast-scan.ps1'
                 }
             }
         }
@@ -40,7 +41,7 @@ pipeline {
             when { branch 'main' }
             steps {
                 withCredentials([string(credentialsId: 'DEBRICKED_TOKEN', variable: 'DEBRICKED_TOKEN')]) {
-                    sh './bin/debricked-scan.sh'
+                    sh 'pwsh -NoLogo -NoProfile -File ./bin/debricked-scan.ps1'
                 }
             }
         }

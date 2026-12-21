@@ -1,5 +1,5 @@
 {
-  "name": "iwa-nodejs",
+  "name": "iwa-ai",
   "version": "1.0.0",
   "description": "IWA Pharmacy Direct - Intentionally Vulnerable Node.js/TypeScript Application",
   "private": true,
@@ -30,10 +30,10 @@
     "db:reset": "npm run db:reset -w packages/api",
     "sbom": "cyclonedx-npm --output-file etc/sbom.json",
     "docker:build": "node bin/build-docker.mjs",
-    "docker:run": "docker run -p 8080:8080 iwa-nodejs",
-    "postman:run": "newman run postman/IWA-NodeJS.combined.postman_collection.json --insecure",
-    "postman:run:local": "newman run postman/IWA-NodeJS.postman_collection.json -e postman/IWA-NodeJS.postman_local_environment.json --insecure",
-    "postman:run:combined": "newman run postman/IWA-NodeJS.combined.postman_collection.json --insecure"
+    "docker:run": "docker run -p 8080:8080 iwa-ai",
+    "postman:run": "newman run postman/IWA-AI.combined.postman_collection.json --insecure",
+    "postman:run:local": "newman run postman/IWA-AI.postman_collection.json -e postman/IWA-AI.postman_local_environment.json --insecure",
+    "postman:run:combined": "newman run postman/IWA-AI.combined.postman_collection.json --insecure"
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^1.19.3",

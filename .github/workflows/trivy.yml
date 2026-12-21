@@ -68,13 +68,13 @@ jobs:
           context: .
           file: ./Dockerfile
           push: false
-          tags: iwa-nodejs:${{ github.sha }}
+          tags: iwa-ai:${{ github.sha }}
           load: true
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: iwa-nodejs:${{ github.sha }}
+          image-ref: iwa-ai:${{ github.sha }}
           format: sarif
           output: trivy-results.sarif
           severity: CRITICAL,HIGH,MEDIUM

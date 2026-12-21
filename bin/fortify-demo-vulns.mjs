@@ -36,7 +36,7 @@ function runGit(args, options = {}) {
 function requireGitRepo() {
   const result = runGit(['rev-parse', '--show-toplevel']);
   if (result.status !== 0 || path.resolve(result.stdout.trim()) !== repoRoot) {
-    throw new Error('Run this command from the IWA-NodeJS git repository.');
+    throw new Error('Run this command from the IWA-AI git repository.');
   }
 }
 

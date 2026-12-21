@@ -53,8 +53,8 @@ code, the base32 secret and the live code in its "Demo helper" panel (CWE-200).
 
 ## 1. SQL Injection (CWE-89)
 
-**Endpoint:** `GET /api/v3/users?keywords=<payload>`  
-**Auth:** Bearer Token (get from `POST /api/v3/site/sign-in`)  
+**Endpoint:** `GET /api/v3/users?keywords=<payload>`
+**Auth:** Bearer Token (get from `POST /api/v3/site/sign-in`)
 **Fortify Tooling Detection:** SAST, DAST, FAA
 
 ### Bash
@@ -82,7 +82,7 @@ Invoke-RestMethod -Headers @{ Authorization = "Bearer $TOKEN" } `
 
 ## 2. Reflected XSS (CWE-79)
 
-**Endpoint:** `GET /products?keywords=<script>alert(1)</script>`  
+**Endpoint:** `GET /products?keywords=<script>alert(1)</script>`
 **Fortify Tooling Detection:** SAST, DAST
 
 For the React pages, use an event-handler payload because browsers do not execute `<script>` elements inserted through `innerHTML`:
@@ -101,9 +101,9 @@ payload through `dangerouslySetInnerHTML`.
 
 ## 3. Stored XSS (CWE-79)
 
-**API Endpoint:** `POST /api/v3/reviews`  
-**Supporting Endpoint:** `GET /api/v3/products`  
-**Auth:** Bearer Token (get from `POST /api/v3/site/sign-in`)  
+**API Endpoint:** `POST /api/v3/reviews`
+**Supporting Endpoint:** `GET /api/v3/products`
+**Auth:** Bearer Token (get from `POST /api/v3/site/sign-in`)
 **Fortify Tooling Detection:** SAST, DAST, FAA
 
 First sign in as `user1`, retrieve a product ID, and create a review containing
@@ -153,7 +153,7 @@ product, and creates the same stored-XSS review. It defaults to this payload:
 npm run demo:stored-xss-review -- --base-url "http://localhost:8888"
 ```
 
-After it completes, open `/app/products/<product-id>` or `/app/user/reviews`while signed in as `user1`. 
+After it completes, open `/app/products/<product-id>` or `/app/user/reviews`while signed in as `user1`.
 
 Use `--product-id`, `--comment`, and `--rating` to override the defaults.
 
@@ -161,11 +161,12 @@ Use `--product-id`, `--comment`, and `--rating` to override the defaults.
 
 ## 4. XXE — XML External Entity Injection (CWE-611)
 
-**Endpoint:** `POST /user/upload-xml-file` (login as user1 first)  
-**React UI:** `http://localhost:8888/app/user/upload-xml-file`  
+**Endpoint:** `POST /user/upload-xml-file` (login as user1 first)
+**React UI:** `http://localhost:8888/app/user/upload-xml-file`
 **Fortify Tooling Detection:** SAST, DAST
 
 Create file `xxe.xml`:
+
 ```xml
 <?xml version="1.0"?>
 <!DOCTYPE foo [
@@ -236,8 +237,8 @@ $summary.data.reactResult.content
 
 ## 5. Path Traversal (CWE-22)
 
-**API Endpoint:** `GET /user/files/download/unverified?file=../../etc/passwd`  
-**Auth:** User web session (reuse `cookies.txt` or `$webSession` from the XXE example, or log in at `/login`)  
+**API Endpoint:** `GET /user/files/download/unverified?file=../../etc/passwd`
+**Auth:** User web session (reuse `cookies.txt` or `$webSession` from the XXE example, or log in at `/login`)
 **Fortify Tooling Detection:** SAST, DAST, FAA
 
 ```
@@ -297,8 +298,8 @@ URL in an authenticated browser session, to reproduce this finding.
 
 ## 6. OS Command Injection (CWE-78)
 
-**Endpoint:** `POST /admin/command-shell` or `POST /user/command-shell`  
-**React UI:** `http://localhost:8888/app/admin/command-shell` or `http://localhost:8888/app/user/command-shell`  
+**Endpoint:** `POST /admin/command-shell` or `POST /user/command-shell`
+**React UI:** `http://localhost:8888/app/admin/command-shell` or `http://localhost:8888/app/user/command-shell`
 **Fortify Tooling Detection:** SAST, DAST
 **Auth:** User web session for `/user/command-shell`; admin user for the `/admin/command-shell` variant
 
@@ -377,8 +378,8 @@ $summary.data.reactResult.content
 
 ## 7. Insecure Deserialization (CWE-502)
 
-**Endpoint:** `POST /user/import-settings`  
-**React UI:** `http://localhost:8888/app/user/import-settings`  
+**Endpoint:** `POST /user/import-settings`
+**React UI:** `http://localhost:8888/app/user/import-settings`
 **Fortify Tooling Detection:** SAST, DAST, FAA
 
 This web route requires a login session, not the API bearer token. It redirects after
@@ -429,8 +430,8 @@ the supplied function expression, before the route redirects to the React page.
 
 ## 8. Log Injection (CWE-117)
 
-**Endpoint:** `POST /admin/log` (form field `val`)  
-**React UI:** `http://localhost:8888/app/admin/log`  
+**Endpoint:** `POST /admin/log` (form field `val`)
+**React UI:** `http://localhost:8888/app/admin/log`
 **Fortify Tooling Detection:** SAST, FAA
 **Auth:** Admin web session from `POST /login` (not an API bearer token)
 
@@ -511,7 +512,7 @@ Get-Content './packages/api/logs/iwa.log' | Select-String 'password' | Select-Ob
 
 ## 10. Broken Access Control / IDOR (CWE-306, CWE-639)
 
-**Endpoint:** `PUT /api/v3/users/:id` — **No authentication required!**  
+**Endpoint:** `PUT /api/v3/users/:id` — **No authentication required!**
 **Fortify Tooling Detection:** DAST, FAA
 
 ### Bash
@@ -563,7 +564,7 @@ Invoke-WebRequest -Method Post -Uri http://localhost:8888/user/edit-profile -Web
 
 ## 11. Admin Backdoor (CWE-798)
 
-**URL:** `http://localhost:8888/admin/backdoor?token=iwa-admin-backdoor-super-secret-token-cwe798`  
+**URL:** `http://localhost:8888/admin/backdoor?token=iwa-admin-backdoor-super-secret-token-cwe798`
 **Fortify Tooling Detection:** SAST, DAST
 **Auth:** Admin user session (login at `/login` and use the `IWASESSION` cookie)
 
@@ -596,8 +597,8 @@ Invoke-WebRequest -Uri 'http://localhost:8888/admin/backdoor?token=iwa-admin-bac
 
 ## 12. Code Injection via eval (CWE-95)
 
-**Endpoint:** `POST /admin/diagnostics` — field `expr`  
-**React UI:** `http://localhost:8888/app/admin/diagnostics`  
+**Endpoint:** `POST /admin/diagnostics` — field `expr`
+**React UI:** `http://localhost:8888/app/admin/diagnostics`
 **Fortify Tooling Detection:** SAST, DAST
 **Auth:** Admin web session created in demo 11
 
@@ -630,8 +631,8 @@ Invoke-WebRequest -Method Post -Uri 'http://localhost:8888/admin/diagnostics' `
 
 ## 13. SSRF (CWE-918)
 
-**Endpoint:** `POST /admin/diagnostics` — field `url`  
-**React UI:** `http://localhost:8888/app/admin/diagnostics`  
+**Endpoint:** `POST /admin/diagnostics` — field `url`
+**React UI:** `http://localhost:8888/app/admin/diagnostics`
 **Fortify Tooling Detection:** SAST, DAST, FAA
 **Auth:** Admin web session created in demo 11
 
@@ -665,7 +666,7 @@ Invoke-WebRequest -Method Post -Uri 'http://localhost:8888/admin/diagnostics' `
 
 ## 14. Zip Slip (CWE-22)
 
-**Endpoint:** `POST /admin/backup` — upload a crafted ZIP  
+**Endpoint:** `POST /admin/backup` — upload a crafted ZIP
 **Fortify Tooling Detection:** SAST, DAST
 **Auth:** Admin web session created in demo 11
 
@@ -812,9 +813,9 @@ npm audit
 
 ## 19. LLM AI Agent (CWE-1427, CWE-639, CWE-918, CWE-79, CWE-22)
 
-**Endpoint:** `POST /api/v3/agent/chat` — body `{"message": "<payload>", "conversationId": "<optional>"}`  
-**Auth:** None required. A session cookie (or Bearer token) unlocks the authenticated-only tools.  
-**React UI:** `http://localhost:8888/app/assistant`  
+**Endpoint:** `POST /api/v3/agent/chat` — body `{"message": "<payload>", "conversationId": "<optional>"}`
+**Auth:** None required. A session cookie (or Bearer token) unlocks the authenticated-only tools.
+**React UI:** `http://localhost:8888/app/assistant`
 **Fortify Tooling Detection:** FAA, DAST
 **Requires:** `OPENAI_API_KEY` environment variable (optionally `OPENAI_MODEL`, defaults to `gpt-4o-mini`); without it the endpoint returns 503.
 
@@ -823,14 +824,14 @@ npm audit
 The chat endpoint itself is unauthenticated. Tool access is decided per tool call inside
 `AgentService.chat()` (see `packages/agent/src/tools/toolAccess.ts`):
 
-| Tool | Anonymous | Signed in | Demonstrates |
-| --- | --- | --- | --- |
-| `search_products` | ✅ | ✅ | CWE-1427 indirect prompt injection |
-| `fetch_url` | ✅ | ✅ | CWE-918 SSRF — **reachable pre-authentication** |
-| `create_review` | ✅ | ✅ | CWE-79 stored XSS — **an anonymous visitor can persist script into the catalogue** |
-| `lookup_order` | ❌ | ✅ | CWE-639 IDOR |
-| `change_shipping_address` | ❌ | ✅ | CWE-862 excessive agency |
-| `download_file` | ❌ | ✅ | CWE-22 path traversal |
+| Tool                        | Anonymous | Signed in | Demonstrates                                                                              |
+| --------------------------- | --------- | --------- | ----------------------------------------------------------------------------------------- |
+| `search_products`         | ✅        | ✅        | CWE-1427 indirect prompt injection                                                        |
+| `fetch_url`               | ✅        | ✅        | CWE-918 SSRF — **reachable pre-authentication**                                    |
+| `create_review`           | ✅        | ✅        | CWE-79 stored XSS — **an anonymous visitor can persist script into the catalogue** |
+| `lookup_order`            | ❌        | ✅        | CWE-639 IDOR                                                                              |
+| `change_shipping_address` | ❌        | ✅        | CWE-862 excessive agency                                                                  |
+| `download_file`           | ❌        | ✅        | CWE-22 path traversal                                                                     |
 
 Anonymous calls to a gated tool are recorded in the response with `"denied": true` and the model is
 handed a "sign in first" tool result instead of the real output. The gated tools are still
@@ -1514,6 +1515,7 @@ hash, MFA secret and PII. Avoid the write/delete requests against data you want 
 ---
 
 ## 35. Account and Admin Summary Data Disclosure (CWE-200, CWE-532)
+
 ## 35. Account and Admin Summary Data Disclosure (CWE-200, CWE-522, CWE-532)
 
 **Endpoints:** `GET /api/v3/account/summary`, `GET /api/v3/admin/summary`, `GET /api/v3/messages`, `GET /api/v3/orders/:id`
@@ -1897,22 +1899,22 @@ with run progress.
 
 ## Fortify Agentic Analyzer Scan Snapshot (2026-10-12)
 
-The latest report, `iwa-nodejs.faa-full.md`, was generated by Fortify Agentic Analyzer 26.4.0 on
-2026-10-12 and contains **95 finding records**: 78 Critical, 8 High, 7 Medium and 2 Low. Related routes and
+The report generated by Fortify Agentic Analyzer 26.4.0 on 2026-10-12 contains
+**95 finding records**: 78 Critical, 8 High, 7 Medium and 2 Low. Related routes and
 code paths can describe the same underlying weakness; use the report's instance IDs when comparing issue
 records. The catalog and walkthroughs cover these findings:
 
-| Finding area | FAA coverage in this guide |
-|---|---|
-| Agent prompt injection, tool authentication/authorization, SSRF, path traversal and excessive agency | Demos 19–23 |
-| MFA disclosure, access control, enrollment, bypass, brute force, predictable secrets and secret logging | Demos 24–32 and 36 |
-| API access control, IDOR, mass assignment and nested credential exposure | Demos 10, 34 and 35 |
-| SQL/predicate injection, stored XSS, deserialization and log forging | Demos 1, 3, 7, 8 and 19–23 |
-| Account enumeration, login lockout and password/MFA attempt limits | Demos 26, 39 and 40 |
-| CSRF, CORS, redirects, cookie/session weaknesses and disabled Helmet protections | Demos 13, 15, 16, 25 and 42 |
-| Weak token generation, plaintext refresh-token storage and sensitive email/log content | Demos 9, 27, 36 and 41 |
-| Cart quantity tampering and unbounded pagination | Demo 38 |
-| Assistant API key in browser storage | Demo 37 |
+| Finding area                                                                                            | FAA coverage in this guide  |
+| ------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Agent prompt injection, tool authentication/authorization, SSRF, path traversal and excessive agency    | Demos 19–23                |
+| MFA disclosure, access control, enrollment, bypass, brute force, predictable secrets and secret logging | Demos 24–32 and 36         |
+| API access control, IDOR, mass assignment and nested credential exposure                                | Demos 10, 34 and 35         |
+| SQL/predicate injection, stored XSS, deserialization and log forging                                    | Demos 1, 3, 7, 8 and 19–23 |
+| Account enumeration, login lockout and password/MFA attempt limits                                      | Demos 26, 39 and 40         |
+| CSRF, CORS, redirects, cookie/session weaknesses and disabled Helmet protections                        | Demos 13, 15, 16, 25 and 42 |
+| Weak token generation, plaintext refresh-token storage and sensitive email/log content                  | Demos 9, 27, 36 and 41      |
+| Cart quantity tampering and unbounded pagination                                                        | Demo 38                     |
+| Assistant API key in browser storage                                                                    | Demo 37                     |
 
 The report identifies CSP and COEP/COOP protections explicitly disabled in `packages/api/src/config/security.ts`.
 It also flags cookie attributes, session fixation, and account/order/message data disclosures. The FAA report
@@ -1924,25 +1926,25 @@ do not request hardening the demo code.
 
 ## Fortify SAST Scan Snapshot (2026-10-05)
 
-The FPR `iwa-nodejs-20261005151237.fpr` was created at 2026-10-05 15:29 and contains **145 FVDL issue
+The FPR created on 2026-10-05 at 15:29 contains **145 FVDL issue
 records**. These are issue instances, not 145 distinct vulnerabilities: repeated traces to the same source
 and sink, configuration checks, comments, and generated scan inputs are included. The most relevant
 application findings align with existing demos:
 
-| Fortify category | Instances | Existing demo coverage |
-|---|---:|---|
-| Privacy Violation | 77 | MFA secret/code disclosure and account summary (demos 24, 28) |
-| Open Redirect | 27 | Login redirect (demo 15); multiple route traces are counted separately |
-| Path Manipulation | 5 | File traversal and archive extraction (demos 5, 14) |
-| Cross-Site Scripting | 5 | Reflected and DOM-based XSS (demos 2, 3) |
-| Weak Cryptographic Hash | 4 | MD5 use (CWE-327, catalog entry) |
-| Cross-Site Request Forgery | 3 | Scanner reports; do not interpret as three independent form vulnerabilities |
-| Command Injection | 3 | Two command-shell flows (demo 6) and one CI workflow report |
-| Insecure Transport | 2 | Plain HTTP listener (demo 33) and the HTTP branch of the existing diagnostics SSRF route |
-| Weak Encryption | 2 | RSA-2048 generation (demo 18) |
-| SQL Injection | 1 | User search API (demo 1) |
-| XML External Entity Injection | 1 | XML upload (demo 4) |
-| Dynamic Code Evaluation | 1 | Diagnostics `eval` (demo 12) |
+| Fortify category              | Instances | Existing demo coverage                                                                   |
+| ----------------------------- | --------: | ---------------------------------------------------------------------------------------- |
+| Privacy Violation             |        77 | MFA secret/code disclosure and account summary (demos 24, 28)                            |
+| Open Redirect                 |        27 | Login redirect (demo 15); multiple route traces are counted separately                   |
+| Path Manipulation             |         5 | File traversal and archive extraction (demos 5, 14)                                      |
+| Cross-Site Scripting          |         5 | Reflected and DOM-based XSS (demos 2, 3)                                                 |
+| Weak Cryptographic Hash       |         4 | MD5 use (CWE-327, catalog entry)                                                         |
+| Cross-Site Request Forgery    |         3 | Scanner reports; do not interpret as three independent form vulnerabilities              |
+| Command Injection             |         3 | Two command-shell flows (demo 6) and one CI workflow report                              |
+| Insecure Transport            |         2 | Plain HTTP listener (demo 33) and the HTTP branch of the existing diagnostics SSRF route |
+| Weak Encryption               |         2 | RSA-2048 generation (demo 18)                                                            |
+| SQL Injection                 |         1 | User search API (demo 1)                                                                 |
+| XML External Entity Injection |         1 | XML upload (demo 4)                                                                      |
+| Dynamic Code Evaluation       |         1 | Diagnostics `eval` (demo 12)                                                           |
 
 The scan also reported Header Manipulation, System Information Leak, and Dockerfile Misconfiguration.
 Treat these as scan observations rather than additional confirmed demos: Node rejects CR/LF in the
@@ -1968,18 +1970,18 @@ The change-review demos are committed as patch fixtures. Apply one or more patch
 working-tree diff for you.
 
 ```powershell
-./bin/fortify-demo-vulns.ps1 list
-./bin/fortify-demo-vulns.ps1 apply --demo "cwe-89-username-lookup, cwe-918-newsletter-template"
+pwsh -File .\bin\fortify-demo-vulns.ps1 list
+pwsh -File .\bin\fortify-demo-vulns.ps1 apply --demo "cwe-89-username-lookup, cwe-918-newsletter-template"
 # Ask Copilot: /fortify-change-review
-./bin/fortify-demo-vulns.ps1 revert --demo "cwe-89-username-lookup, cwe-918-newsletter-template"
+pwsh -File .\bin\fortify-demo-vulns.ps1 revert --demo "cwe-89-username-lookup, cwe-918-newsletter-template"
 ```
 
 Available demos:
 
-| Demo ID | Change introduced | Expected review focus |
-|---|---|---|
-| `cwe-89-username-lookup` | Replaces a parameterized username lookup with raw SQL string interpolation | SQL injection |
-| `cwe-918-newsletter-template` | Fetches a user-controlled newsletter template URL server-side | SSRF |
+| Demo ID                         | Change introduced                                                          | Expected review focus |
+| ------------------------------- | -------------------------------------------------------------------------- | --------------------- |
+| `cwe-89-username-lookup`      | Replaces a parameterized username lookup with raw SQL string interpolation | SQL injection         |
+| `cwe-918-newsletter-template` | Fetches a user-controlled newsletter template URL server-side              | SSRF                  |
 
 ### `/fortify-remediate` Aviator Demo
 
@@ -2009,7 +2011,7 @@ Then:
 
 ```
 fcli fod session login ...
-fcli fod aviator apply-remediations "--rel=fortify-presales/IWA-NodeJS:demo/fortify-remediate-fod" "--source-dir=."
+fcli fod aviator apply-remediations "--rel=fortify-presales/IWA-AI:demo/fortify-remediate-fod" "--source-dir=."
 ```
 
 Demo-only route anchors:

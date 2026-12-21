@@ -39,8 +39,7 @@ specs/015-fortify-demo-workflows/
 ```text
 bin/
 ├── fortify-demo-vulns.mjs
-├── fortify-demo-vulns.ps1
-└── fortify-demo-vulns.sh
+└── fortify-demo-vulns.ps1
 
 demo-patches/
 ├── fortify-change-review/

@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "IWA-NodeJS (Intentionally Vulnerable API + Web) (combined)",
-    "description": "Exercises every /api/v3/* endpoint plus the intentionally insecure legacy web routes documented in DEMO.md. Runnable via newman. Requires the app running locally (npm run dev) at {{baseUrl}} (default http://localhost:8888) with the seeded admin/user1 accounts. WARNING: for the intentionally vulnerable IWA-NodeJS demo app only — do not point this at a real system.",
+    "name": "IWA-AI (Intentionally Vulnerable API + Web) (combined)",
+    "description": "Exercises every /api/v3/* endpoint plus the intentionally insecure legacy web routes documented in DEMO.md. Runnable via newman. Requires the app running locally (npm run dev) at {{baseUrl}} (default http://localhost:8888) with the seeded admin/user1 accounts. WARNING: for the intentionally vulnerable IWA-AI demo app only — do not point this at a real system.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

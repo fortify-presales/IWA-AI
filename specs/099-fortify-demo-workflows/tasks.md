@@ -23,7 +23,7 @@
 - [x] T006 Add SSRF patch fixture in `demo-patches/fortify-change-review/cwe-918-newsletter-template.patch`
 - [x] T007 Add shared patch tool in `bin/fortify-demo-vulns.mjs`
 - [x] T008 Add PowerShell wrapper in `bin/fortify-demo-vulns.ps1`
-- [x] T009 Add Bash wrapper in `bin/fortify-demo-vulns.sh`
+- [x] T009 Add Bash wrapper (removed in T018; PowerShell is the supported shell entry point)
 - [x] T010 Add npm convenience scripts in `package.json`
 
 ## Phase 4: Workflow and Documentation
@@ -38,6 +38,10 @@
 - [x] T015 Apply and revert each patch fixture
 - [x] T016 Run `npm run build -w packages/api`
 - [x] T017 Run `npm run test:vulns -w packages/api`
+
+## Phase 6: PowerShell-Only Script Maintenance
+
+- [x] T018 Remove duplicate Bash variants and obsolete container/FoD wrappers; update the retained PowerShell entry points and their callers
 
 ## Dependencies
 

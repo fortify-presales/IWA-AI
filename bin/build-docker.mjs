@@ -10,7 +10,7 @@ const args = [
 if (process.env.NEXUS_REPO_AUTH) {
   args.push('--secret', 'id=nexus_repo_auth,env=NEXUS_REPO_AUTH');
 }
-args.push('-t', 'iwa-nodejs', '.');
+args.push('-t', 'iwa-ai', '.');
 
 const result = spawnSync('docker', args, { stdio: 'inherit' });
 if (result.error) {

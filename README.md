@@ -4,7 +4,7 @@
 
 # IWA-AI
 
-Fortify's reference app for securing agentic coding workflows.
+A Fortify reference application for securing agentic coding workflows.
 
 > ⚠️ **WARNING: This application is INTENTIONALLY VULNERABLE. DO NOT deploy to the internet or any production environment.**
 > It is designed solely for security training, demonstrations, and testing of SAST/DAST/SCA tools.
@@ -194,15 +194,23 @@ The application UI is built with React and TypeScript from `frontend/src/` into 
 
 ## Fortify Scan Instructions
 
-```bash
-# SAST
-./bin/sast-scan.sh
+These local scan helpers use PowerShell 7 (`pwsh`) and work on Windows, macOS, and Linux.
+Install and authenticate the required Fortify or Debricked CLI before running the relevant
+command. The FAA helper uses the checked-in FoD/SSC custom actions and an existing authenticated
+`fcli` session; its release/application-version targets can be overridden with PowerShell parameters.
+
+```powershell
+# Fortify SCA/SAST
+pwsh -File .\bin\sast-scan.ps1
 
 # ScanCentral SAST
-./bin/scancentral-sast-scan.sh
+pwsh -File .\bin\scancentral-sast-scan.ps1
 
-# FoD SAST + SCA
-./bin/fod-scan.sh
+# Debricked SCA (defaults to iwa-ai; use -Repository for an existing project with a different name)
+pwsh -File .\bin\debricked-scan.ps1
+
+# Fortify Agentic Analyzer (choose both, ssc, or fod)
+pwsh -File .\bin\faa-scan.ps1 -Target fod
 ```
 
 ## End-to-End Tests

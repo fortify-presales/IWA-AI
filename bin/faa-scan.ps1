@@ -1,25 +1,46 @@
-#!/usr/bin/env pwsh
+param(
+    [ValidateSet('both', 'ssc', 'fod')]
+    [string]$Target = 'both',
+    [string]$FodRelease = 'fortify-presales/IWA-AI:main',
+    [string]$SscAppVersion = 'fortify-presales/IWA-AI:main',
+    [string]$FodOutput = 'iwa-ai.faa-fod.sarif',
+    [string]$SscOutput = 'iwa-ai.faa-ssc.sarif'
+)
 
-# Remove any conflicting environment variables so that FoD/SSC is used for Fortify Agentic Analyzer 
-Get-ChildItem Env: | Where-Object Name -like "*SSC*" | ForEach-Object { Remove-Item "Env:$($_.Name)" }
-Get-ChildItem Env: | Where-Object Name -like "*FOD*" | ForEach-Object { Remove-Item "Env:$($_.Name)" }
+$ErrorActionPreference = 'Stop'
+$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$ScopePath = (Resolve-Path (Join-Path $RepoRoot 'packages')).Path
+Push-Location $RepoRoot
+try {
+    if ($Target -in @('both', 'ssc')) {
+        $arguments = @(
+            'ssc', 'action', 'run', '.github\custom-actions\ssc\faa-scan.yaml',
+            '--source-dir', $RepoRoot,
+            '--scope', $ScopePath,
+            '--av', $SscAppVersion,
+            '--output', $SscOutput
+        )
+        & fcli @arguments
+        if ($LASTEXITCODE -ne 0) {
+            throw "SSC FAA scan failed with exit code $LASTEXITCODE."
+        }
+    }
 
-fcli fod session login
-fcli ssc session login
-
-#fortifyaa -pilogin
-fortifyaa -selftest
-
-# For SSC
-fortifyaa -scan . --scope packages --ssc-appversion "fortify-presales/IWA-AI:main" --output iwa-ai.faa.sarif --output-format zip --additional-context docs/faa-additional-context.md
-fortifyaa -convert iwa-ai.faa.zip --output-format md-full
-fcli ssc artifact upload --appversion "fortify-presales/IWA-AI:main" --file iwa-ai.faa.zip
-
-# For FOD
-fortifyaa -scan . --scope packages --fod-release "fortify-presales/IWA-AI:main" --output iwa-ai.faa.sarif --message-format fod -clean --additional-context docs/faa-additional-context.md
-fortifyaa -convert iwa-ai.faa.sarif --output-format md-full
-fcli fod sast-scan import-sarif --release "fortify-presales/IWA-AI:main" -f iwa-ai.faa.sarif
-
-fcli fod session logout
-fcli ssc session logout
+    if ($Target -in @('both', 'fod')) {
+        $arguments = @(
+            'fod', 'action', 'run', '.github\custom-actions\fod\faa-scan.yaml',
+            '--source-dir', $RepoRoot,
+            '--scope', $ScopePath,
+            '--rel', $FodRelease,
+            '--output', $FodOutput
+        )
+        & fcli @arguments
+        if ($LASTEXITCODE -ne 0) {
+            throw "FoD FAA scan failed with exit code $LASTEXITCODE."
+        }
+    }
+}
+finally {
+    Pop-Location
+}
 

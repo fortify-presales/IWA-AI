@@ -61,7 +61,7 @@ flowchart LR
 
 ## Analyzer Evidence Strategy
 
-1. Record the existing `iwa-nodejs-20260915173034.fpr` and `iwa-nodejs.faa.sarif` findings as the baseline.
+1. Record the findings from the September 15, 2026 SAST FPR and the existing pre-MCP FAA SARIF as the baseline.
 2. After a separately approved implementation, run `bin/sast-scan.ps1` and `bin/faa-scan.ps1` to produce
    fresh artifacts.
 3. Compare analyzer, category, source, sink, file path, and dataflow against the baseline.

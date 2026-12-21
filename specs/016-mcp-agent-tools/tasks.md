@@ -13,7 +13,7 @@ MCP task below requires a separate approved implementation issue or pull request
 - [x] T001 Create the feature specification in `specs/016-mcp-agent-tools/spec.md`
 - [x] T002 Create the feasibility and technical plan in `specs/016-mcp-agent-tools/plan.md`
 - [x] T003 Create the deferred implementation backlog in `specs/016-mcp-agent-tools/tasks.md`
-- [x] T004 Create [GitHub issue #20](https://github.com/fortify-presales/IWA-NodeJS/issues/20) referencing `specs/016-mcp-agent-tools/`
+- [x] T004 Create [GitHub issue #20](https://github.com/fortify-presales/IWA-AI/issues/20) referencing `specs/016-mcp-agent-tools/`
 - [x] T005 Add the assigned GitHub issue reference to `specs/016-mcp-agent-tools/spec.md`
 
 ## Phase 2: Deferred MCP Foundation
@@ -49,7 +49,7 @@ MCP task below requires a separate approved implementation issue or pull request
 
 ## Phase 6: Deferred Fortify Evidence
 
-- [ ] T025 Record findings from `iwa-nodejs-20260915173034.fpr` and `iwa-nodejs.faa.sarif` as the comparison baseline
+- [ ] T025 Record findings from the baseline SAST FPR and FAA SARIF identified in [the plan](./plan.md#analyzer-evidence-strategy)
 - [ ] T026 Run `bin/sast-scan.ps1` and retain the new timestamped FPR
 - [ ] T027 Run `bin/faa-scan.ps1` and retain the new FAA SARIF
 - [ ] T028 Compare findings by analyzer, category, source, sink, path, and dataflow against the baseline
