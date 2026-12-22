@@ -97,6 +97,44 @@ local branch before merging the Aviator pull request.
   permissions on every eligible run, even when remediations are disabled. The SSC workflow keeps its
   separate remediation job.
 
+## Optional: Fortify pull request comment and FAA
+
+The remediation pull request targets the feature branch, so it does not trigger the `pull_request`
+scan or a Fortify PR comment. Those only run for pull requests into `main`. To show them, open a
+separate **draft** pull request into `main` with the unfixed demo targets. **Never merge it.**
+
+Each step waits for a full scan, so prepare it before the session or start it while presenting
+another scenario.
+
+```powershell
+git switch main
+git pull
+git switch -c demo/fortify-pr-comment
+npm run demo:remediate:apply -- --demo route-visible-sqli-cmdi
+git add packages/api/src/app.ts packages/api/src/remediationDemo
+git commit -m "Add Fortify PR comment demo targets"
+git push -u origin demo/fortify-pr-comment
+gh pr create --draft --base main --title "DEMO ONLY - do not merge: Fortify PR comment" --body-file <description.md>
+```
+
+Fill in the description from the [pull request template](../../.github/PULL_REQUEST_TEMPLATE.md).
+
+1. **PR comment.** Draft pull requests always run the SAST job, even when `FAA_DEMO_ONLY` is
+   `true`. When the scan finishes, show the Fortify comment on the pull request and relate it to the
+   SQL injection and command injection targets. Pull request runs do not create Aviator remediations.
+   For SSC, [scancentral.yml](../../.github/workflows/scancentral.yml) also enables PR comments.
+2. **FAA follow-on.** FAA runs only for non-draft pull requests that meet the
+   [risk threshold](../../.github/faa-policy.json). The demo patch alone scores below it. Mark the
+   pull request **Ready for review** and add the `faa-required` label, then either:
+   - run **Actions → Fortify Agentic Analysis → Run workflow** from `main` with the PR number and
+     the license platform (`fod` or `ssc`). This reuses the branch release from step 1 and does not
+     rerun SAST. Or
+   - push another commit to the branch. Marking the pull request ready or adding the label does not
+     start a run on its own.
+
+   See [Scenario 4](04-agentic-analysis-faa.md#option-b--risk-selected-pull-request-scan) and the
+   [FAA execution runbook](../faa-execution.md) for scoring and results.
+
 ## Cleanup
 
 ```powershell
@@ -107,3 +145,10 @@ git push origin --delete demo/fortify-remediate-fod
 
 Close the Aviator pull request if it was not merged. Delete its remediation branch from the pull
 request page or with `git push origin --delete <branch>`. Repeat for the `ssc` branch if used.
+
+If you ran the optional pull request comment demo, close its pull request without merging:
+
+```powershell
+gh pr close demo/fortify-pr-comment --delete-branch
+git branch -D demo/fortify-pr-comment
+```

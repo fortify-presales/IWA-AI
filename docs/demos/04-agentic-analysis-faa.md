@@ -36,7 +36,9 @@ has completed declarations. Adding the `faa-required` label is a deterministic w
 workflow scores the PR against [faa-policy.json](../../.github/faa-policy.json) and runs a
 differential FAA scan only when the score meets the threshold. See the
 [FAA execution runbook](../faa-execution.md) for the flow, scoring, artifacts, and the
-[demo trust boundary](../faa-execution.md#demo-trust-boundary).
+[demo trust boundary](../faa-execution.md#demo-trust-boundary). To reuse the remediation demo targets,
+see the optional pull request step in
+[Scenario 2](02-aviator-pull-request.md#optional-fortify-pull-request-comment-and-faa).
 
 ## Presenter steps
 
