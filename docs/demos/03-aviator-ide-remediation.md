@@ -25,11 +25,11 @@ request is merged.
 
 ```powershell
 git fetch origin
-git switch -c local/aviator-ide origin/demo/fortify-remediate-fod
+git switch -c local/aviator-ide origin/demo/aviator-remediate-fod
 npm run build -w packages/api
 ```
 
-Replace `fod` with `ssc` for SSC.
+For SSC, use `origin/demo/fortify-remediate-ssc` instead.
 
 ## Presenter steps
 
@@ -41,7 +41,7 @@ Replace `fod` with `ssc` for SSC.
 
    ```powershell
    fcli fod session login ...
-   fcli fod aviator download-remediations-cache "--rel=fortify-presales/IWA-AI:demo/fortify-remediate-fod" -f aviator-remediations.zip -y
+   fcli fod aviator download-remediations-cache "--rel=fortify-presales/IWA-AI:demo/aviator-remediate-fod" -f aviator-remediations.zip -y
    fcli fod aviator apply-remediations --from-cache aviator-remediations.zip --preview
    ```
 

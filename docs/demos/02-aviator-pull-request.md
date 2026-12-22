@@ -17,12 +17,12 @@ This scenario also creates the scanned findings used by
 - **GitHub:** permission to push branches, plus the repository setting **Settings → Actions →
   General → Allow GitHub Actions to create and approve pull requests**. The FoD scan job uses
   `GITHUB_TOKEN` with `contents: write` and `pull-requests: write`; Aviator remediations are enabled
-  only for `demo/fortify-remediate-fod`. This keeps the pipeline in one job, but the job token has
+  only for `demo/aviator-remediate-fod`. This keeps the pipeline in one job, but the job token has
   write permissions on every eligible run, including runs where remediation is disabled.
 
 | Platform | Feature branch (triggers remediation) | Release / application version                          |
 | -------- | ------------------------------------- | ------------------------------------------------------ |
-| FoD      | `demo/fortify-remediate-fod`        | `fortify-presales/IWA-AI:demo/fortify-remediate-fod` |
+| FoD      | `demo/aviator-remediate-fod`        | `fortify-presales/IWA-AI:demo/aviator-remediate-fod` |
 | SSC      | `demo/fortify-remediate-ssc`        | `fortify-presales/IWA-AI:demo/fortify-remediate-ssc` |
 
 Aviator remediation pull requests are created only by pushes or manual runs of these branches. Other
@@ -43,12 +43,12 @@ GET  /api/v3/remediation-demo/command-injection?host=127.0.0.1
 ## Reset
 
 Start from an up-to-date `main`, and delete any previous demo branch and remediation branches first
-(see [Cleanup](#cleanup)). Replace `fod` with `ssc` for the SSC pipeline.
+(see [Cleanup](#cleanup)). For the SSC pipeline, use `demo/fortify-remediate-ssc` instead.
 
 ```powershell
 git switch main
 git pull
-git switch -c demo/fortify-remediate-fod
+git switch -c demo/aviator-remediate-fod
 npm run demo:remediate:apply -- --demo route-visible-sqli-cmdi
 npm run build -w packages/api
 npm run test:vulns -w packages/api
@@ -60,12 +60,12 @@ git commit -m "Add Fortify remediation demo targets"
 
 1. Show the feature-branch diff. It adds a username lookup built with string concatenation and a
    host parameter interpolated into a shell command.
-2. Push the branch with `git push -u origin demo/fortify-remediate-fod`. The FoD workflow starts
+2. Push the branch with `git push -u origin demo/aviator-remediate-fod`. The FoD workflow starts
    automatically, and a manual run on the branch also works.
 3. In the FoD workflow run, show the scan, Aviator audit, and `AVIATOR_REMEDIATIONS` step in
    `Fortify-AST-Scan`. Remediation runs before policy checking, so a failed policy gate does not
    prevent it. The step applies available remediations, pushes only the files Aviator changed to a
-   new branch, and opens a pull request into `demo/fortify-remediate-fod` using fcli's built-in
+   new branch, and opens a pull request into `demo/aviator-remediate-fod` using fcli's built-in
    `github-remediations-pr` action. For SSC, show its remediation job applying the latest
    Aviator-processed artifact uploaded during this run with `fcli aviator ssc apply-remediations`,
    then opening the pull request with `gh`. If Aviator has no remediations, no branch or pull request
@@ -86,7 +86,7 @@ local branch before merging the Aviator pull request.
 | Checkpoint               | What the audience should see                                                                                                      |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | Scan                     | SAST issues for `packages/api/src/remediationDemo` in FoD/SSC and the job summary                                               |
-| Remediation pull request | A pull request from the Aviator remediation branch into `demo/fortify-remediate-<platform>`, with only remediated files changed |
+| Remediation pull request | A pull request from the Aviator remediation branch into the platform's feature branch, with only remediated files changed      |
 | Rescan                   | The merged fixes start a feature-branch scan that removes the fixed issues                                                        |
 
 ## Talking points
@@ -139,12 +139,12 @@ Fill in the description from the [pull request template](../../.github/PULL_REQU
 
 ```powershell
 git switch main
-git branch -D demo/fortify-remediate-fod
-git push origin --delete demo/fortify-remediate-fod
+git branch -D demo/aviator-remediate-fod
+git push origin --delete demo/aviator-remediate-fod
 ```
 
 Close the Aviator pull request if it was not merged. Delete its remediation branch from the pull
-request page or with `git push origin --delete <branch>`. Repeat for the `ssc` branch if used.
+request page or with `git push origin --delete <branch>`. Repeat for `demo/fortify-remediate-ssc` if used.
 
 If you ran the optional pull request comment demo, close its pull request without merging:
 
@@ -152,3 +152,7 @@ If you ran the optional pull request comment demo, close its pull request withou
 gh pr close demo/fortify-pr-comment --delete-branch
 git branch -D demo/fortify-pr-comment
 ```
+
+Closing a pull request normally deletes its FoD release, but
+[fod-cleanup.yml](../../.github/workflows/fod-cleanup.yml) skips `demo/*` branches. FoD
+reserves deleted release names, so keep these releases; the next demo run scans into the same release.

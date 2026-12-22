@@ -34,7 +34,7 @@ on:
       - '.github/scripts/*.mjs'
       - '.github/tests/*.mjs'
   push:
-    branches: [ "main", "demo/fortify-remediate-fod" ]
+    branches: [ "main", "demo/aviator-remediate-fod" ]
     paths:
       - 'packages/**'
       - '!packages/**/*.md'
@@ -117,7 +117,7 @@ jobs:
           DO_SAST_SCAN: true
           DO_SCA_SCAN: true
           DO_AVIATOR_AUDIT: true
-          DO_AVIATOR_REMEDIATIONS: ${{ github.ref_name == 'demo/fortify-remediate-fod' }}
+          DO_AVIATOR_REMEDIATIONS: ${{ github.ref_name == 'demo/aviator-remediate-fod' }}
           GITHUB_TOKEN: ${{ github.token }}
           COPY_FROM_RELEASE: "${{ github.repository_owner }}/${{ github.event.repository.name }}:${{ github.event.repository.default_branch }}"
           DO_WAIT: true

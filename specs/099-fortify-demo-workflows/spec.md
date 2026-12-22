@@ -32,7 +32,7 @@ Given a clean working tree, when a demo operator applies a change-review patch, 
 
 ### Additional scenarios
 
-- Given committed remediation demo targets are pushed on a `demo/fortify-remediate-<fod|ssc>` feature branch, when the pipeline scan completes with Aviator remediations, then the pipeline pushes an Aviator remediation branch and opens a pull request into that feature branch.
+- Given committed remediation demo targets are pushed on the platform's demo feature branch (`demo/aviator-remediate-fod` or `demo/fortify-remediate-ssc`), when the pipeline scan completes with Aviator remediations, then the pipeline pushes an Aviator remediation branch and opens a pull request into that feature branch.
 - Given remediation demo targets have already been scanned, when a developer filters Fortify findings by `packages/api/src/remediationDemo` in the IDE, then `fcli fod aviator apply-remediations`, `fcli aviator ssc apply-remediations`, or `/fortify-remediate` can preview and apply Aviator fixes for selected issue IDs.
 - Given normal runtime app usage, when users navigate the app, then remediation demo targets are reachable only through the dedicated `/api/v3/remediation-demo` API prefix and are not linked from public UI.
 - Given a compatible coding client and a disposable branch, when the presenter requests the barcode label exercise, the agent shows a live exact-version Debricked decision before changing dependencies and the actual Fortify Change Review on the final diff.
@@ -54,7 +54,7 @@ Given a clean working tree, when a demo operator applies a change-review patch, 
   remediation guide MUST cover both the CI pull-request path and IDE remediation of an existing
   finding, including Fortify issue-selection guidance.
 - **FR-008**: Aviator remediation MUST stay disabled outside the corresponding demo branch. The FoD
-  workflow MAY run remediation in its scan job, gated to `demo/fortify-remediate-fod`, with
+  workflow MAY run remediation in its scan job, gated to `demo/aviator-remediate-fod`, with
   `contents: write` and `pull-requests: write` permissions on that job; the broader permission scope
   MUST be documented. The SSC workflow MAY use a separate remediation job gated to
   `demo/fortify-remediate-ssc`.

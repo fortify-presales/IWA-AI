@@ -28,7 +28,7 @@
 
 ## Phase 4: Workflow and Documentation
 
-- [x] T011 Enable Aviator remediations in `.github/workflows/fod.yml` and `.github/workflows/scancentral.yml` only for pushes and manual runs on `demo/fortify-remediate-fod` and `demo/fortify-remediate-ssc`
+- [x] T011 Enable Aviator remediations in `.github/workflows/fod.yml` and `.github/workflows/scancentral.yml` only for pushes and manual runs on `demo/aviator-remediate-fod` and `demo/fortify-remediate-ssc`
 - [x] T012 Document exact demo workflows in the `docs/demos/` scenario guides
 - [x] T013 Add this spec set under `specs/099-fortify-demo-workflows/`
 
@@ -57,7 +57,7 @@
 ## Phase 9: Aviator Remediation Scenarios
 
 - [x] T024 Split Aviator remediation into distinct scenarios: `docs/demos/02-aviator-pull-request.md` (CI pull request into the feature branch) and `docs/demos/03-aviator-ide-remediation.md` (IDE `apply-remediations` preview and selective apply); renumber FAA to `docs/demos/04-agentic-analysis-faa.md`.
-- [x] T025 Enable FoD Aviator remediation in the scan job only on `demo/fortify-remediate-fod`, with the required repository write permissions; document that the job token has write access on all eligible runs.
+- [x] T025 Enable FoD Aviator remediation in the scan job only on `demo/aviator-remediate-fod`, with the required repository write permissions; document that the job token has write access on all eligible runs.
 - [ ] T026 Rehearse Scenario 2 on FoD and SSC; confirm the remediation branch, pull request, and rescan after merge.
 - [x] T027 Replace the SSRF remediation target with a command injection target (CWE-78) and rename the patch to `route-visible-sqli-cmdi.patch`; FoD SAST scan 2670829 indexed `SsrfTarget.ts` but produced no SSRF finding, so it never reached Aviator.
 

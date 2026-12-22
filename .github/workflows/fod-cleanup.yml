@@ -14,6 +14,11 @@ on:
 
 jobs:
   FoD-PR-Cleanup:
+    # FoD reserves deleted release names, so keep reusable demo branch releases for the next run.
+    # Aviator remediation branches never have their own release.
+    if: >-
+      ${{ !startsWith(github.event.pull_request.head.ref, 'demo/') &&
+      !startsWith(github.event.pull_request.head.ref, 'aviator/remediations/') }}
     runs-on: ubuntu-latest
       
     steps:
