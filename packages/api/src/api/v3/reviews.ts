@@ -88,6 +88,9 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
  */
 router.post('/', authenticateJwt, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // INSECURE: binds req.body into the review, so callers can set userId, id and visible (CWE-915)
+    // Purpose: demonstrates mass assignment for Fortify FAA/DAST
+    // Fix: Take userId from the authenticated user and accept only productId, rating and comment
     const review = await reviewService.create(req.body);
     res.status(201).json(apiResponse('success', 'Created', review));
   } catch (err) { next(err); }

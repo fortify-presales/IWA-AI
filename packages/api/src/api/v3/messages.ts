@@ -49,6 +49,9 @@ router.get('/', authenticateJwt, async (req: Request, res: Response, next: NextF
  */
 router.get('/unread-count/:id', authenticateJwt, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // INSECURE: any authenticated caller can read another user's unread-message count by user id (CWE-639)
+    // Purpose: demonstrates IDOR for Fortify FAA/DAST
+    // Fix: Ignore the path id and count messages for the authenticated user only
     const count = await messageService.countUnread(req.params.id);
     res.json(apiResponse('success', 'OK', { count }));
   } catch (err) { next(err); }
@@ -125,6 +128,9 @@ router.post('/', authenticateJwt, async (req: Request, res: Response, next: Next
  */
 router.put('/:id', authenticateJwt, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // INSECURE: updates any message by id and binds the raw body, including userId (CWE-639, CWE-915)
+    // Purpose: demonstrates IDOR and mass assignment for Fortify FAA/DAST
+    // Fix: Verify the caller owns the message and update only an allowlist such as read
     await messageService.update(req.params.id, req.body);
     const message = await messageService.findById(req.params.id);
     res.json(apiResponse('success', 'Updated', message));

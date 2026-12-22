@@ -11,9 +11,20 @@ const router = Router();
 // INSECURE: anonymous callers reach the fetch_url (CWE-918) and create_review (CWE-79) tools with no auth (CWE-306)
 // Purpose: demonstrates pre-authentication reachability of agent tool vulnerabilities
 // Fix: require authentication for every state-changing or outbound-request tool
-function createAgent(apiKey: string, authenticated: boolean): AgentService {
+function createAgent(apiKey: string, authenticated: boolean, userId: string | null): AgentService {
   return new AgentService({
     authenticated,
+    listMyOrders: async () => {
+      if (!userId) throw new Error('A signed-in user is required to list orders.');
+      const orders = await orderRepository.findByUser(userId);
+      return orders.map((order) => ({
+        orderNum: order.orderNum,
+        status: order.shipped ? 'Shipped' : 'Unshipped',
+        orderDate: order.orderDate,
+        amount: order.amount,
+        url: '/app/user/orders',
+      }));
+    },
     lookupOrder: async (orderId) => {
       // INSECURE: agent tool returns any order without checking ownership (CWE-639)
       // Purpose: demonstrates excessive agency / broken object-level authorization through an agent tool
@@ -81,8 +92,8 @@ function getOpenAiApiKey(req: Request): string | null {
  *     tags: [Agent]
  *     summary: Chat with the IWA Pharmacy Direct AI assistant
  *     description: >
- *       Callable anonymously. Order lookup, shipping address changes and file downloads are
- *       refused unless the caller has an authenticated session.
+ *       Callable anonymously. Order listing and lookup, shipping address changes and file
+ *       downloads are refused unless the caller has an authenticated session.
  *     security: []
  *     responses:
  *       200:
@@ -98,8 +109,9 @@ router.post('/chat', async (req: Request, res: Response, next: NextFunction) => 
     if (!apiKey) {
       return res.status(503).json(apiResponse('error', 'Enter your OpenAI API key in the assistant settings.'));
     }
-    const authenticated = Boolean(req.isAuthenticated?.() && req.user);
-    const result = await createAgent(apiKey, authenticated).chat(message, conversationId);
+    const user = req.user as { id: string } | undefined;
+    const userId = req.isAuthenticated?.() && user?.id ? user.id : null;
+    const result = await createAgent(apiKey, userId !== null, userId).chat(message, conversationId);
     res.json(apiResponse('success', 'OK', result));
   } catch (err) { next(err); }
 });

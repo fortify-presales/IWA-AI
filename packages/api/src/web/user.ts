@@ -32,6 +32,9 @@ router.get('/register', (_req: Request, res: Response) => {
   res.redirect(301, '/app/register');
 });
 
+// INSECURE: web registration accepts any password, including a single character (CWE-521)
+// Purpose: demonstrates a missing server-side password strength policy for Fortify FAA/DAST
+// Fix: Enforce the same minimum length and complexity rules as POST /api/v3/site/register-user on the server
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { user, verificationToken } = await userService.register(req.body);

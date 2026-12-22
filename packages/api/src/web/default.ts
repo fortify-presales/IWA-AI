@@ -162,6 +162,9 @@ router.post('/login-mfa', async (req: Request, res: Response, next: NextFunction
   } catch (err) { next(err); }
 });
 
+// INSECURE: logout is a state-changing GET, so any cross-site link or image can sign the user out (CWE-352)
+// Purpose: demonstrates logout CSRF for Fortify FAA/DAST
+// Fix: Accept logout only via POST with CSRF protection
 router.get('/logout', (req: Request, res: Response) => {
   req.logout(() => {
     res.redirect('/');

@@ -7,6 +7,9 @@ class EmailService {
 
   constructor() {
     if (env.smtpHost) {
+      // INSECURE: SMTP transport does not require TLS, so credentials, OTPs and reset links may travel in cleartext (CWE-319)
+      // Purpose: demonstrates insecure mail transport for Fortify FAA
+      // Fix: Set secure: true or requireTLS: true and verify the server certificate
       this.transporter = nodemailer.createTransport({
         host: env.smtpHost,
         port: env.smtpPort,
@@ -26,6 +29,9 @@ class EmailService {
         html,
       });
       if (!env.smtpHost) {
+        // INSECURE: logs complete email bodies, including OTPs, verification and reset links (CWE-532)
+        // Purpose: demonstrates sensitive data in logs for Fortify FAA
+        // Fix: Log only the recipient domain and message id, never the body
         logger.info(`[EmailService] Email (console): ${JSON.stringify(info.message)}`);
       }
     } catch (err) {

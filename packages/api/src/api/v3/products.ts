@@ -98,6 +98,9 @@ router.get('/:id/image', async (req: Request, res: Response, next: NextFunction)
   try {
     const product = await productService.findById(req.params.id);
     if (!product?.image) return res.status(404).json(apiResponse('error', 'No image'));
+    // INSECURE: redirects to the stored product image URL without validating the destination (CWE-601)
+    // Purpose: demonstrates stored open redirect for Fortify SAST/DAST
+    // Fix: Serve images from an allowlisted host or relative path and reject absolute external URLs
     res.redirect(product.image);
   } catch (err) { next(err); }
 });

@@ -23,6 +23,9 @@ export class AuthService {
       throw new Error('Refresh token expired');
     }
     const user = (await rt.$get('user', { include: [{ all: true }] })) as User;
+    // INSECURE: refresh tokens mint new access tokens for disabled or locked accounts (CWE-613)
+    // Purpose: demonstrates missing account-state checks on token refresh for Fortify FAA
+    // Fix: Reject and revoke the refresh token when user.enabled is false or user.locked is true
     const roles = (user.authorities ?? []).map(a => a.name);
     const token = signToken({ sub: user.id, username: user.username, roles });
     logger.info(`Refreshed token for ${user.username}`);

@@ -19,6 +19,9 @@ export const demoTotpSecret = (username: string) => verificationService.generate
 export async function seed() {
   logger.info('Seeding database...');
 
+  // INSECURE: seeded admin and user accounts share a hardcoded, publicly documented password (CWE-798)
+  // Purpose: demonstrates hardcoded credentials for Fortify FAA/DAST
+  // Fix: Require bootstrap credentials from a secret store and force a password change on first login
   const password = await bcrypt.hash('Password123!', 10);
 
   // Seed authorities
@@ -1125,7 +1128,7 @@ rating: 4.8
   await Order.create({
     id: uuidv4(), orderNum: 'ORD-003', amount: 6.99,
     cart: JSON.stringify([{ id: products[5].id, name: products[5].name, qty: 1, price: 6.99 }]),
-    shipped: true, shippedDate: new Date(), userId: user2.id,
+    shipped: false, userId: user2.id,
   });
 
   // Seed messages
@@ -1133,7 +1136,7 @@ rating: 4.8
     { id: uuidv4(), text: 'Your order ORD-001 has been dispatched.', read: false, userId: user1.id },
     { id: uuidv4(), text: 'New prescription reminder: Paracetamol due for renewal.', read: false, userId: user1.id },
     { id: uuidv4(), text: 'Your account has been verified.', read: true, userId: user2.id },
-    { id: uuidv4(), text: 'Order ORD-003 shipped. Track at: http://track.example.com', read: false, userId: user2.id },
+    { id: uuidv4(), text: 'Order ORD-003 has been received and is awaiting dispatch.', read: false, userId: user2.id },
   ], { ignoreDuplicates: true });
 
   // Seed reviews

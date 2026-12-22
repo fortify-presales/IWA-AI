@@ -12,6 +12,9 @@ export class MessageRepository {
     return Message.findAll({ where: { userId }, include: [{ model: User }] });
   }
 
+  // INSECURE: messages are loaded by id with no owner filter, so routes expose any user's message (CWE-639)
+  // Purpose: demonstrates IDOR for Fortify FAA/DAST
+  // Fix: Query by both id and the authenticated user's id
   async findById(id: string): Promise<Message | null> {
     return Message.findByPk(id, { include: [{ model: User }] });
   }

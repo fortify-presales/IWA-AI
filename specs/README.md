@@ -69,6 +69,7 @@ When you change a spec's status, update its `**Status**` line and this index in 
 | [017](017-agent-tool-expansion/spec.md) | Consolidated Agent Tool Expansion | Implemented | Yes | |
 | [018](018-mfa-completion/spec.md) | MFA Completion (Email, SMS, TOTP) | Implemented | Yes | |
 | [019](019-headless-inventory-agent/spec.md) | Headless Inventory Reordering Agent | Draft | Yes | Requires 011. |
+| [020](020-agent-my-orders/spec.md) | Agent My Orders Lookup | Implemented | No | |
 | [099](099-fortify-demo-workflows/spec.md) | Fortify Demo Workflows | Ongoing | Yes | |
 
 Number `015` is unused and reserved as a gap; new specs continue at `020`.

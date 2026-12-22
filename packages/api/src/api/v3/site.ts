@@ -168,6 +168,9 @@ router.post('/register-user',
  *       200:
  *         description: Subscribed successfully
  */
+// INSECURE: unauthenticated, unthrottled endpoint sends platform email to any recipient (CWE-799)
+// Purpose: demonstrates insufficient anti-automation / email relay abuse for Fortify FAA/DAST
+// Fix: Require double opt-in, rate limit by IP and recipient, and add a CAPTCHA or similar challenge
 router.post('/subscribe-user', async (req: Request, res: Response) => {
   const email = String(req.body.email ?? 'subscriber@iwa.local');
   await emailService.sendEmail(email, 'Subscription confirmed', '<p>Thanks for subscribing.</p>');

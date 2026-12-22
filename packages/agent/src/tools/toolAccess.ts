@@ -2,7 +2,7 @@
  * Single source of truth for which assistant tools need a signed-in customer.
  * Everything not listed here (search_products, fetch_url, create_review) is reachable anonymously.
  */
-export const AUTH_REQUIRED_TOOLS = new Set(['lookup_order', 'change_shipping_address', 'download_file']);
+export const AUTH_REQUIRED_TOOLS = new Set(['lookup_order', 'list_my_orders', 'change_shipping_address', 'download_file']);
 
 export const PUBLIC_TOOLS = ['search_products', 'fetch_url', 'create_review'] as const;
 

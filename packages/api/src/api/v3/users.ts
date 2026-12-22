@@ -40,6 +40,9 @@ router.get('/', authenticateJwt, async (req: Request, res: Response, next: NextF
       const users = await userService.search(keywords);
       return res.json(apiResponse('success', 'OK', users));
     }
+    // INSECURE: full User rows, including password hashes and MFA secrets, are returned to any authenticated caller (CWE-200)
+    // Purpose: demonstrates excessive data exposure for Fortify FAA/DAST
+    // Fix: Restrict the endpoint to administrators and serialize only an explicit allowlist of public fields
     const result = await userService.findAll(page, size);
     res.json(apiResponse('success', 'OK', result));
   } catch (err) { next(err); }
@@ -66,6 +69,9 @@ router.get('/:id', authenticateJwt, async (req: Request, res: Response, next: Ne
   try {
     const user = await userService.findById(req.params.id);
     if (!user) return res.status(404).json(apiResponse('error', 'User not found'));
+    // INSECURE: any authenticated caller receives another user's password hash and MFA secret (CWE-200, CWE-639)
+    // Purpose: demonstrates excessive data exposure for Fortify FAA/DAST
+    // Fix: Check ownership or admin role and serialize only an explicit allowlist of public fields
     res.json(apiResponse('success', 'OK', user));
   } catch (err) { next(err); }
 });

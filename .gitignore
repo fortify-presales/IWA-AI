@@ -32,6 +32,7 @@ fortifypackage.zip
 *.zip
 *.sarif
 *.json
+*.sbom
 # Railway CLI applies these rules when uploading even tracked files.
 !/package.json
 !/package-lock.json

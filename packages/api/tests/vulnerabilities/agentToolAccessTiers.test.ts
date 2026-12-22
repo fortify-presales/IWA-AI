@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AgentService, AUTH_REQUIRED_TOOLS, PUBLIC_TOOLS, SIGN_IN_MESSAGE } from '@iwa/agent';
+import { AgentService, AUTH_REQUIRED_TOOLS, createMyOrdersTool, PUBLIC_TOOLS, SIGN_IN_MESSAGE } from '@iwa/agent';
 
 function buildAgent(authenticated: boolean, spies: Record<string, () => void> = {}) {
   return new AgentService({
@@ -8,6 +8,10 @@ function buildAgent(authenticated: boolean, spies: Record<string, () => void> = 
     lookupOrder: async (orderId: string) => {
       spies.lookupOrder?.();
       return { id: orderId, userId: 'someone-else' };
+    },
+    listMyOrders: async () => {
+      spies.listMyOrders?.();
+      return [{ orderNum: 'ORD-002', status: 'Unshipped' }];
     },
     updateShippingAddress: async () => {
       spies.updateShippingAddress?.();
@@ -44,6 +48,12 @@ function stubModel(agent: AgentService, toolName: string, args: Record<string, u
 }
 
 describe('Agent tool access tiers', () => {
+  it('reports when the signed-in customer has no orders', async () => {
+    const tool = createMyOrdersTool(async () => []);
+
+    await expect(tool.invoke({})).resolves.toBe('No orders were found for your account.');
+  });
+
   it('refuses authenticated-only tools for anonymous callers without executing them', async () => {
     let executed = false;
     const agent = buildAgent(false, { lookupOrder: () => { executed = true; } });
@@ -70,6 +80,37 @@ describe('Agent tool access tiers', () => {
     expect(result.toolCalls[0].output).toContain('someone-else');
   });
 
+  it("lists the signed-in customer's orders without model-supplied identity", async () => {
+    let executed = false;
+    const agent = buildAgent(true, { listMyOrders: () => { executed = true; } });
+    stubModel(agent, 'list_my_orders', {});
+
+    const result = await agent.chat('what is the status of my orders');
+
+    expect(executed).toBe(true);
+    expect(result.toolCalls[0]).toMatchObject({
+      tool: 'list_my_orders',
+      input: '{}',
+      denied: false,
+      output: expect.stringContaining('ORD-002'),
+    });
+  });
+
+  it('denies order listing for anonymous callers', async () => {
+    let executed = false;
+    const agent = buildAgent(false, { listMyOrders: () => { executed = true; } });
+    stubModel(agent, 'list_my_orders', {});
+
+    const result = await agent.chat('what is the status of my orders');
+
+    expect(executed).toBe(false);
+    expect(result.toolCalls[0]).toMatchObject({
+      tool: 'list_my_orders',
+      denied: true,
+      output: SIGN_IN_MESSAGE,
+    });
+  });
+
   it.each(PUBLIC_TOOLS)('runs the public tool %s for anonymous callers', async (toolName) => {
     const args: Record<string, Record<string, unknown>> = {
       search_products: { keywords: 'ibuprofen' },
@@ -88,6 +129,11 @@ describe('Agent tool access tiers', () => {
   });
 
   it('gates exactly the order, shipping and file tools', () => {
-    expect([...AUTH_REQUIRED_TOOLS].sort()).toEqual(['change_shipping_address', 'download_file', 'lookup_order']);
+    expect([...AUTH_REQUIRED_TOOLS].sort()).toEqual([
+      'change_shipping_address',
+      'download_file',
+      'list_my_orders',
+      'lookup_order',
+    ]);
   });
 });

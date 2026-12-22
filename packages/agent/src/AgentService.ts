@@ -6,6 +6,7 @@ import { convertToOpenAITool } from '@langchain/core/utils/function_calling';
 import type { AgentChatResponse, AgentToolCallRecord } from '@iwa/shared';
 import { buildSystemPrompt } from './systemPrompt.js';
 import { createOrderLookupTool, type OrderLookup } from './tools/queryOrdersTool.js';
+import { createMyOrdersTool, type MyOrdersLookup } from './tools/myOrdersTool.js';
 import { createShippingAddressTool, type ShippingAddressUpdater } from './tools/updateShippingAddressTool.js';
 import { createUrlFetchTool, type UrlFetcher } from './tools/fetchUrlTool.js';
 import { createProductSearchTool, type ProductSearcher } from './tools/searchProductsTool.js';
@@ -15,6 +16,7 @@ import { requiresAuthentication, SIGN_IN_MESSAGE } from './tools/toolAccess.js';
 
 export interface AgentDependencies {
   lookupOrder: OrderLookup;
+  listMyOrders: MyOrdersLookup;
   updateShippingAddress: ShippingAddressUpdater;
   fetchUrl: UrlFetcher;
   searchProducts: ProductSearcher;
@@ -39,6 +41,7 @@ export class AgentService {
     this.authenticated = deps.authenticated ?? false;
     this.tools = [
       createOrderLookupTool(deps.lookupOrder),
+      createMyOrdersTool(deps.listMyOrders),
       createShippingAddressTool(deps.updateShippingAddress),
       createUrlFetchTool(deps.fetchUrl),
       createProductSearchTool(deps.searchProducts),

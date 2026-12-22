@@ -17,6 +17,8 @@ export type { FileDownloader } from './tools/downloadFileTool.js';
 export { buildSystemPrompt } from './systemPrompt.js';
 export { createOrderLookupTool } from './tools/queryOrdersTool.js';
 export type { OrderLookup } from './tools/queryOrdersTool.js';
+export { createMyOrdersTool } from './tools/myOrdersTool.js';
+export type { MyOrdersLookup } from './tools/myOrdersTool.js';
 export { createShippingAddressTool } from './tools/updateShippingAddressTool.js';
 export type { ShippingAddressUpdater } from './tools/updateShippingAddressTool.js';
 export { createUrlFetchTool } from './tools/fetchUrlTool.js';

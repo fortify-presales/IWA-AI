@@ -27,6 +27,9 @@ router.get('/summary', async (req: Request, res: Response, next: NextFunction) =
       Review.findAll({ where: { userId: user.id }, include: [{ model: Product }] }),
       messageService.countUnread(user.id),
     ]);
+    // INSECURE: returns the shared server log, including other users' passwords, OTPs and MFA secrets, to any signed-in user (CWE-200, CWE-532)
+    // Purpose: demonstrates sensitive log disclosure for Fortify FAA
+    // Fix: Never return server logs to end users; expose only the caller's own audit events
     const logContent = fs.existsSync('./logs/iwa.log') ? fs.readFileSync('./logs/iwa.log', 'utf8') : '';
     // INSECURE: the account summary returns the user's plaintext TOTP secret and a scannable QR (CWE-522, CWE-312)
     // Purpose: demonstrates insufficiently protected credentials for Fortify SAST/DAST

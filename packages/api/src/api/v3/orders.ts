@@ -113,6 +113,9 @@ router.post('/', authenticateJwt, async (req: Request, res: Response, next: Next
  */
 router.put('/:id', authenticateJwt, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // INSECURE: any authenticated user can modify any order and bind the raw body (CWE-639, CWE-915)
+    // Purpose: demonstrates IDOR and mass assignment for Fortify FAA/DAST
+    // Fix: Check ownership or an admin role and update only an allowlist of fields
     await orderService.update(req.params.id, req.body);
     const order = await orderService.findById(req.params.id);
     res.json(apiResponse('success', 'Updated', order));

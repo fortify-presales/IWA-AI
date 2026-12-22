@@ -31,6 +31,9 @@ async function bootstrap() {
     inventoryScheduler.start();
 
     const app = createApp();
+    // INSECURE: the application listens over cleartext HTTP only (CWE-319)
+    // Purpose: demonstrates cleartext transmission of credentials and session cookies for Fortify SAST
+    // Fix: Terminate TLS (https.createServer or a TLS proxy) and redirect HTTP to HTTPS
     const server = app.listen(env.port, () => {
       logger.info(`${env.appName} v${env.appVersion} running on port ${env.port} [${env.nodeEnv}]`);
       logger.info(`Swagger UI: http://localhost:${env.port}/swagger-ui`);

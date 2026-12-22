@@ -12,6 +12,9 @@ function getStoredOpenAiApiKey() {
   }
 }
 
+// INSECURE: the OpenAI API key is persisted in localStorage, readable by any script on the origin (CWE-922)
+// Purpose: demonstrates insecure client-side secret storage for Fortify FAA
+// Fix: Keep provider keys server-side, or hold them only in memory for the current page session
 function setStoredOpenAiApiKey(apiKey: string) {
   window.localStorage.setItem(openAiApiKeyStorageKey, apiKey);
 }

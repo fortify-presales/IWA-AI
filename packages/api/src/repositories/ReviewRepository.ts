@@ -10,6 +10,9 @@ export class ReviewRepository {
   }
 
   async findByProduct(productId: string): Promise<Review[]> {
+    // INSECURE: public review listings include full author rows with password hashes and MFA secrets (CWE-200)
+    // Purpose: demonstrates anonymous excessive data exposure for Fortify FAA/DAST
+    // Fix: Include only safe author attributes, for example include: [{ model: User, attributes: ['username'] }]
     return Review.findAll({ where: { productId, visible: true }, include: [{ model: User }] });
   }
 

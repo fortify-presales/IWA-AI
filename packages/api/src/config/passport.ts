@@ -51,6 +51,9 @@ export function configurePassport() {
         secretOrKey: env.jwtSecret,
         algorithms: ['HS512'],
       },
+      // INSECURE: bearer tokens stay valid for disabled or locked accounts because enabled/locked are never checked (CWE-613)
+      // Purpose: demonstrates missing account-state checks on stateless JWT authentication for Fortify FAA
+      // Fix: Reject the token when user.enabled is false or user.locked is true, and revoke tokens when accounts are disabled
       async (payload, done) => {
         try {
           const user = await User.findByPk(payload.sub, {

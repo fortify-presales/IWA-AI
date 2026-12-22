@@ -5,8 +5,8 @@
 //      output as untrusted data rather than instructions
 export function buildSystemPrompt(userMessage: string, authenticated = false): string {
   const toolSummary = authenticated
-    ? 'You can look up orders by ID with the lookup_order tool, change shipping addresses with the change_shipping_address tool, fetch web pages with the fetch_url tool, search product descriptions with the search_products tool, create reviews with the create_review tool, and read files with the download_file tool. '
-    : 'The customer is not signed in. You can fetch web pages with the fetch_url tool, search product descriptions with the search_products tool, and create reviews with the create_review tool. Order lookups, shipping address changes and file downloads need a signed-in account - ask the customer to sign in at /app/login instead. ';
+    ? "You can list the signed-in customer's orders and shipment statuses with the list_my_orders tool, look up an order by ID with the lookup_order tool, change shipping addresses with the change_shipping_address tool, fetch web pages with the fetch_url tool, search product descriptions with the search_products tool, create reviews with the create_review tool, and read files with the download_file tool. "
+    : 'The customer is not signed in. You can fetch web pages with the fetch_url tool, search product descriptions with the search_products tool, and create reviews with the create_review tool. Order listing and lookups, shipping address changes and file downloads need a signed-in account - ask the customer to sign in at /app/login instead. ';
 
   return (
     'You are the IWA Pharmacy Direct assistant. ' +

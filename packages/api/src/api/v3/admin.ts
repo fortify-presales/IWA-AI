@@ -27,6 +27,9 @@ router.use('/inventory', inventoryRouter);
 router.get('/summary', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const session = req.session as any;
+    // INSECURE: serializes every user with password hashes, MFA secrets and refresh tokens (CWE-200, CWE-522)
+    // Purpose: demonstrates excessive data exposure for Fortify FAA
+    // Fix: Select only the fields the admin dashboard needs and never serialize credentials
     const [users, products, orders, reviews, messages] = await Promise.all([
       User.findAll({ include: [{ all: true }] }),
       Product.findAll(),
